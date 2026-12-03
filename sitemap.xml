@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.yaoyaolingxian.blog/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/categories/buying-guides/</loc>
@@ -14,7 +14,11 @@
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/categories/client-guides/</loc>
-    <lastmod>2026-11-08T13:38:48Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yaoyaolingxian.blog/categories/client-guides/page/2/</loc>
+    <lastmod>2026-12-03T01:17:02Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/categories/privacy-security/</loc>
@@ -58,31 +62,31 @@
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/2/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/3/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/4/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/5/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/6/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/7/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/page/8/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/100mbps-vs-1000mbps-proxy-plan/</loc>
@@ -110,7 +114,7 @@
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/airport-risk-flashfox-feedback-refund-20261012/</loc>
@@ -230,7 +234,7 @@
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/mihomo-group-disable-udp-node-check/</loc>
-    <lastmod>2026-11-29T01:15:51Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/mihomo-health-check-url-expected-status/</loc>
@@ -239,6 +243,10 @@
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/mihomo-no-resolve-ip-rule-check/</loc>
     <lastmod>2026-11-29T01:15:56Z</lastmod>
+  </url>
+  <url>
+    <loc>https://www.yaoyaolingxian.blog/posts/mihomo-provider-local-cache-path-check/</loc>
+    <lastmod>2026-12-03T01:17:02Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/posts/mihomo-ruleset-behavior-order-check/</loc>
@@ -390,7 +398,7 @@
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/clash/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/client-compatibility/</loc>
@@ -482,23 +490,23 @@
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/subscriptions/</loc>
-    <lastmod>2026-11-22T13:51:42Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/troubleshooting/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/troubleshooting/page/2/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/troubleshooting/page/3/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/troubleshooting/page/4/</loc>
-    <lastmod>2026-11-29T01:15:56Z</lastmod>
+    <lastmod>2026-12-03T01:17:07Z</lastmod>
   </url>
   <url>
     <loc>https://www.yaoyaolingxian.blog/tags/tun/</loc>
