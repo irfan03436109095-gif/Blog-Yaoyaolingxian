@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>代理 DNS 怎么工作：节点解析、网站解析与 Fake-IP 入门 · 遥遥领先性价比机场</title>
-<meta name="description" content="分清代理节点域名和目标网站域名的解析，理解 Fake-IP 与真实地址的区别，按 DNS、路由和连接三层定位网页打不开的问题。">
+<meta name="description" content="代理节点有延迟但目标网页打不开，不一定是节点故障。区分节点域名与网站域名的解析，了解 Fake-IP、真实地址和 DoH 的作用范围，按 DNS、路由和连接三层定位失败阶段。通过一个常见误判案例说明为什么不能只改 DNS 地址。">
 <meta name="keywords" content="DNS,路由分流,新手入门">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/proxy-dns-explained/">
 <meta property="og:title" content="代理 DNS 怎么工作：节点解析、网站解析与 Fake-IP 入门">
-<meta property="og:description" content="分清代理节点域名和目标网站域名的解析，理解 Fake-IP 与真实地址的区别，按 DNS、路由和连接三层定位网页打不开的问题。">
+<meta property="og:description" content="代理节点有延迟但目标网页打不开，不一定是节点故障。区分节点域名与网站域名的解析，了解 Fake-IP、真实地址和 DoH 的作用范围，按 DNS、路由和连接三层定位失败阶段。通过一个常见误判案例说明为什么不能只改 DNS 地址。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/proxy-dns-explained/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="代理 DNS 怎么工作：节点解析、网站解析与 Fake-IP 入门">
-<meta name="twitter:description" content="分清代理节点域名和目标网站域名的解析，理解 Fake-IP 与真实地址的区别，按 DNS、路由和连接三层定位网页打不开的问题。">
+<meta name="twitter:description" content="代理节点有延迟但目标网页打不开，不一定是节点故障。区分节点域名与网站域名的解析，了解 Fake-IP、真实地址和 DoH 的作用范围，按 DNS、路由和连接三层定位失败阶段。通过一个常见误判案例说明为什么不能只改 DNS 地址。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-20T00:37:55&#43;08:00"><meta property="article:modified_time" content="2026-09-20T00:38:12&#43;08:00"><meta property="article:tag" content="新手入门"><meta property="article:tag" content="DNS"><meta property="article:tag" content="路由分流">
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-20T00:37:55&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:11&#43;08:00"><meta property="article:tag" content="新手入门"><meta property="article:tag" content="DNS"><meta property="article:tag" content="路由分流">
 
 
 
@@ -38,8 +38,8 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/proxy-dns-explained/#article","url":"https://www.yaoyaolingxian.blog/posts/proxy-dns-explained/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/proxy-dns-explained/",
-"headline":"代理 DNS 怎么工作：节点解析、网站解析与 Fake-IP 入门","description":"分清代理节点域名和目标网站域名的解析，理解 Fake-IP 与真实地址的区别，按 DNS、路由和连接三层定位网页打不开的问题。","inLanguage":"zh-CN",
-"datePublished":"2026-09-20T00:37:55+08:00","dateModified":"2026-09-20T00:38:12+08:00",
+"headline":"代理 DNS 怎么工作：节点解析、网站解析与 Fake-IP 入门","description":"代理节点有延迟但目标网页打不开，不一定是节点故障。区分节点域名与网站域名的解析，了解 Fake-IP、真实地址和 DoH 的作用范围，按 DNS、路由和连接三层定位失败阶段。通过一个常见误判案例说明为什么不能只改 DNS 地址。","inLanguage":"zh-CN",
+"datePublished":"2026-09-20T00:37:55+08:00","dateModified":"2026-12-05T20:00:11+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
 

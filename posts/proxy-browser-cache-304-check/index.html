@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>换了机场节点网页还是旧内容？缓存与304响应的排查方法 · 遥遥领先性价比机场</title>
-<meta name="description" content="换机场节点后仍看到旧页面怎么查？从完整URL、304响应、浏览器缓存和独立会话对照入手，区分内容陈旧与代理连接失败。">
+<meta name="description" content="换机场节点后网页仍显示旧内容怎么办？先确认完整 URL 和预期版本，再理解304响应、浏览器缓存与页面资源更新的区别。按影响由小到大进行独立会话对照，分别验收 HTML、图片和脚本，避免把陈旧内容误判为网络连接失败。">
 <meta name="keywords" content="网页缓存,304响应,机场代理排查">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/proxy-browser-cache-304-check/">
 <meta property="og:title" content="换了机场节点网页还是旧内容？缓存与304响应的排查方法">
-<meta property="og:description" content="换机场节点后仍看到旧页面怎么查？从完整URL、304响应、浏览器缓存和独立会话对照入手，区分内容陈旧与代理连接失败。">
+<meta property="og:description" content="换机场节点后网页仍显示旧内容怎么办？先确认完整 URL 和预期版本，再理解304响应、浏览器缓存与页面资源更新的区别。按影响由小到大进行独立会话对照，分别验收 HTML、图片和脚本，避免把陈旧内容误判为网络连接失败。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/proxy-browser-cache-304-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="换了机场节点网页还是旧内容？缓存与304响应的排查方法">
-<meta name="twitter:description" content="换机场节点后仍看到旧页面怎么查？从完整URL、304响应、浏览器缓存和独立会话对照入手，区分内容陈旧与代理连接失败。">
+<meta name="twitter:description" content="换机场节点后网页仍显示旧内容怎么办？先确认完整 URL 和预期版本，再理解304响应、浏览器缓存与页面资源更新的区别。按影响由小到大进行独立会话对照，分别验收 HTML、图片和脚本，避免把陈旧内容误判为网络连接失败。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-23T13:30:47&#43;08:00"><meta property="article:modified_time" content="2026-09-23T13:31:53&#43;08:00"><meta property="article:tag" content="新手入门"><meta property="article:tag" content="网络性能"><meta property="article:tag" content="故障排查案例">
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-23T13:30:47&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:09&#43;08:00"><meta property="article:tag" content="新手入门"><meta property="article:tag" content="网络性能"><meta property="article:tag" content="故障排查案例">
 
 
 
@@ -38,8 +38,8 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/proxy-browser-cache-304-check/#article","url":"https://www.yaoyaolingxian.blog/posts/proxy-browser-cache-304-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/proxy-browser-cache-304-check/",
-"headline":"换了机场节点网页还是旧内容？缓存与304响应的排查方法","description":"换机场节点后仍看到旧页面怎么查？从完整URL、304响应、浏览器缓存和独立会话对照入手，区分内容陈旧与代理连接失败。","inLanguage":"zh-CN",
-"datePublished":"2026-09-23T13:30:47+08:00","dateModified":"2026-09-23T13:31:53+08:00",
+"headline":"换了机场节点网页还是旧内容？缓存与304响应的排查方法","description":"换机场节点后网页仍显示旧内容怎么办？先确认完整 URL 和预期版本，再理解304响应、浏览器缓存与页面资源更新的区别。按影响由小到大进行独立会话对照，分别验收 HTML、图片和脚本，避免把陈旧内容误判为网络连接失败。","inLanguage":"zh-CN",
+"datePublished":"2026-09-23T13:30:47+08:00","dateModified":"2026-12-05T20:00:09+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
 

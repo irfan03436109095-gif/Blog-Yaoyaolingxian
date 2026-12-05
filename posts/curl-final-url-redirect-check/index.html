@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数 · 遥遥领先性价比机场</title>
-<meta name="description" content="使用 curl 记录最终网址、跳转次数、内容类型和正文，判断 200 是否对应预期测试资源，避免把登录页或门户页面计为测速成功。">
+<meta name="description" content="机场测速请求返回 HTTP 200，却下载到了登录页，是成功还是失败？在公开测试资源上用 curl 记录最终网址、跳转次数、内容类型与保存正文，四项一起验收；区分门户或登录页面、资源内容与预期文件，不只按最终状态码统计测速成功。">
 <meta name="keywords" content="机场推荐,curl测速,重定向排查,最终URL,登录页">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/">
 <meta property="og:title" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数">
-<meta property="og:description" content="使用 curl 记录最终网址、跳转次数、内容类型和正文，判断 200 是否对应预期测试资源，避免把登录页或门户页面计为测速成功。">
+<meta property="og:description" content="机场测速请求返回 HTTP 200，却下载到了登录页，是成功还是失败？在公开测试资源上用 curl 记录最终网址、跳转次数、内容类型与保存正文，四项一起验收；区分门户或登录页面、资源内容与预期文件，不只按最终状态码统计测速成功。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/29509e57-9523-4675-b6e8-c5935cb4c6f3.webp"><meta property="og:image:alt" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数">
-<meta name="twitter:description" content="使用 curl 记录最终网址、跳转次数、内容类型和正文，判断 200 是否对应预期测试资源，避免把登录页或门户页面计为测速成功。">
+<meta name="twitter:description" content="机场测速请求返回 HTTP 200，却下载到了登录页，是成功还是失败？在公开测试资源上用 curl 记录最终网址、跳转次数、内容类型与保存正文，四项一起验收；区分门户或登录页面、资源内容与预期文件，不只按最终状态码统计测速成功。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/29509e57-9523-4675-b6e8-c5935cb4c6f3.webp">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-04T09:32:20&#43;08:00"><meta property="article:modified_time" content="2026-10-11T22:42:14&#43;08:00"><meta property="article:tag" content="机场推荐"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="故障排查案例">
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-04T09:32:20&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:34&#43;08:00"><meta property="article:tag" content="机场推荐"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="故障排查案例">
 
 
 
@@ -38,8 +38,8 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/#article","url":"https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/",
-"headline":"机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数","description":"使用 curl 记录最终网址、跳转次数、内容类型和正文，判断 200 是否对应预期测试资源，避免把登录页或门户页面计为测速成功。","inLanguage":"zh-CN",
-"datePublished":"2026-10-04T09:32:20+08:00","dateModified":"2026-10-11T22:42:14+08:00",
+"headline":"机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数","description":"机场测速请求返回 HTTP 200，却下载到了登录页，是成功还是失败？在公开测试资源上用 curl 记录最终网址、跳转次数、内容类型与保存正文，四项一起验收；区分门户或登录页面、资源内容与预期文件，不只按最终状态码统计测速成功。","inLanguage":"zh-CN",
+"datePublished":"2026-10-04T09:32:20+08:00","dateModified":"2026-12-05T20:00:34+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
 ,"image":["https://www.yaoyaolingxian.blog/assets/media/29509e57-9523-4675-b6e8-c5935cb4c6f3.webp"]

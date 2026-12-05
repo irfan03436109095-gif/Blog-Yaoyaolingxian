@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>命令行为什么绕过机场代理？检查 NO_PROXY 与代理环境变量 · 遥遥领先性价比机场</title>
-<meta name="description" content="只查看代理变量名称，以明确绕过列表分别检查curl显式代理与代理绕过行为；TUN等系统接管及最终出口另行验证。">
+<meta name="description" content="浏览器已使用机场代理，命令行却显示直连时怎样核对？先检查 HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 与 NO_PROXY 的变量名称和作用范围，再用公开目标做两次独立对照。区分命令行配置与系统接管，避免暴露代理凭据或误判节点故障。">
 <meta name="keywords" content="NO_PROXY,curl代理,环境变量,机场客户端,命令行排障">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/">
 <meta property="og:title" content="命令行为什么绕过机场代理？检查 NO_PROXY 与代理环境变量">
-<meta property="og:description" content="只查看代理变量名称，以明确绕过列表分别检查curl显式代理与代理绕过行为；TUN等系统接管及最终出口另行验证。">
+<meta property="og:description" content="浏览器已使用机场代理，命令行却显示直连时怎样核对？先检查 HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 与 NO_PROXY 的变量名称和作用范围，再用公开目标做两次独立对照。区分命令行配置与系统接管，避免暴露代理凭据或误判节点故障。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="命令行为什么绕过机场代理？检查 NO_PROXY 与代理环境变量">
-<meta name="twitter:description" content="只查看代理变量名称，以明确绕过列表分别检查curl显式代理与代理绕过行为；TUN等系统接管及最终出口另行验证。">
+<meta name="twitter:description" content="浏览器已使用机场代理，命令行却显示直连时怎样核对？先检查 HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 与 NO_PROXY 的变量名称和作用范围，再用公开目标做两次独立对照。区分命令行配置与系统接管，避免暴露代理凭据或误判节点故障。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-29T09:07:58&#43;08:00"><meta property="article:modified_time" content="2026-11-04T17:33:09&#43;08:00"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="故障排查案例">
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-29T09:07:58&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:13&#43;08:00"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="故障排查案例">
 
 
 
@@ -38,8 +38,8 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/#article","url":"https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/",
-"headline":"命令行为什么绕过机场代理？检查 NO_PROXY 与代理环境变量","description":"只查看代理变量名称，以明确绕过列表分别检查curl显式代理与代理绕过行为；TUN等系统接管及最终出口另行验证。","inLanguage":"zh-CN",
-"datePublished":"2026-09-29T09:07:58+08:00","dateModified":"2026-11-04T17:33:09+08:00",
+"headline":"命令行为什么绕过机场代理？检查 NO_PROXY 与代理环境变量","description":"浏览器已使用机场代理，命令行却显示直连时怎样核对？先检查 HTTP_PROXY、HTTPS_PROXY、ALL_PROXY 与 NO_PROXY 的变量名称和作用范围，再用公开目标做两次独立对照。区分命令行配置与系统接管，避免暴露代理凭据或误判节点故障。","inLanguage":"zh-CN",
+"datePublished":"2026-09-29T09:07:58+08:00","dateModified":"2026-12-05T20:00:13+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
 
