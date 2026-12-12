@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀 · 遥遥领先性价比机场</title>
+<meta name="description" content="Mihomo 两份订阅里的机场节点同名怎么办？用 override.additional-prefix 分清来源，并验收代理组引用、筛选与选中项。">
+<meta name="keywords" content="机场推荐,Mihomo,additional-prefix,节点重名,proxy-providers,订阅管理">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/">
+<meta property="og:title" content="Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀">
+<meta property="og:description" content="Mihomo 两份订阅里的机场节点同名怎么办？用 override.additional-prefix 分清来源，并验收代理组引用、筛选与选中项。">
+<meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="遥遥领先性价比机场">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/851ea760-86a0-4000-b66a-32239080d525.webp"><meta property="og:image:alt" content="Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀">
+<meta name="twitter:description" content="Mihomo 两份订阅里的机场节点同名怎么办？用 override.additional-prefix 分清来源，并验收代理组引用、筛选与选中项。">
+<meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/851ea760-86a0-4000-b66a-32239080d525.webp">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-12-12T09:21:52&#43;08:00"><meta property="article:modified_time" content="2026-12-12T09:22:02&#43;08:00"><meta property="article:tag" content="订阅管理"><meta property="article:tag" content="Clash">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{
+"@context":"https://schema.org","@graph":[{
+"@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/#article","url":"https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/",
+"headline":"Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀","description":"Mihomo 两份订阅里的机场节点同名怎么办？用 override.additional-prefix 分清来源，并验收代理组引用、筛选与选中项。","inLanguage":"zh-CN",
+"datePublished":"2026-12-12T09:21:52+08:00","dateModified":"2026-12-12T09:22:02+08:00",
+"author":{"@type":"Person","name":"加油","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou"},
+"publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
+,"image":["https://www.yaoyaolingxian.blog/assets/media/851ea760-86a0-4000-b66a-32239080d525.webp"]
+},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀","item":"https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/"}]}]}</script>
+
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
+<link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/artalk.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/artalk.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/theme.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/reader.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/viewer.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
+
+<style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
+
+<script defer src="https://www.yaoyaolingxian.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-RMWB4R3DHD" data-site-hosts="www.yaoyaolingxian.blog"></script></head>
+
+<body class="yaoyao-site article-page"><a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
+<a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="network-workspace network-reading" data-has-toc="false">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><span aria-current="page">Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀</span></li></ol></nav>
+
+<div class="network-columns reading-columns"><div class="reading-content">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>网络手记</div>
+<h1 data-pagefind-meta="title">Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀</h1>
+<div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou" rel="author">加油</a><time datetime="2026-12-12T09:21:52&#43;08:00">2026-12-12</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div>
+</header>
+<div class="prose">
+<p>从机场推荐里挑了两份订阅做对照，面板里却都叫「东京 01」，试用日志里很难分清哪一行属于谁。若使用 Mihomo 的 <code>proxy-providers</code>，可以给每个代理集合下的节点名加固定前缀。先备份正在使用的配置，记下两个代理集合本来的配置键和策略组选择。</p>
+<p><img src="https://www.yaoyaolingxian.blog/assets/media/851ea760-86a0-4000-b66a-32239080d525.webp" alt="两份同名列表分别在条目前加上不同颜色的标签"></p>
+<p><em>示意图。给两个代理集合加不同前缀后，可以在列表中识别节点来源。</em></p>
+<h2 id="heading">只给已调通的集合补固定前缀</h2>
+<p>官方文档把此字段放在每个代理集合的 <code>override</code> 下。下面是一段需要合并到现有配置的字段示例。<code>trial-a</code> 和 <code>trial-b</code> 是虚构的集合名，请在你原有的键名下填写。已经有 <code>override</code> 的集合，就往同一块增补一行，保留现有合法字段。</p>
+<pre><code class="language-yaml">proxy-providers:
+  trial-a:
+    override:
+      additional-prefix: &quot;A-&quot;
+  trial-b:
+    override:
+      additional-prefix: &quot;B-&quot;
+</code></pre>
+<p>两个集合原来的「东京 01」在这个例子中会分别显示为「A-东京 01」和「B-东京 01」。前缀给整份集合使用。同一份订阅内部若有两个完全相同的名称，两条记录会得到相同的前缀，需按服务方提供的列表和自身配置另行辨认。测试材料中也无需出现真实订阅地址。</p>
+<h2 id="heading-1">先看策略组，再看本轮请求</h2>
+<ol>
+<li>用客户端的配置检查或预览确认实际生效内容含两处前缀，随后刷新代理集合。分别展开两份集合，查看各有一条带自己前缀的同名节点。只看到一份时，先查集合是否被载入。</li>
+<li>策略组通过 <code>use</code> 引入集合时，使用此前的集合键名。现有配置若还有按显示名称精确匹配的规则，例如从行首找某个名称的筛选式，应在实际组里检查加前缀后是否仍选中了目标。确认没有意外空组。</li>
+<li>核对刷新后的当前选中项，做一次原来可以完成的连接任务。记录面板显示的集合与节点名，再把这一轮用量或连接结果记到正确的候选。面板出现新标签只能证明可区分来源，连接能否完成需用实际任务验收。</li>
+</ol>
+<p>客户端若会重新生成底层配置，检查它支持的本地覆写入口。配置校验失败时可以回到先前备份。优先核对当前运行的版本、再检查覆写是否生效，有助于避免把配置没加载误判成订阅更新失败。</p>
+<h2 id="heading-2">延伸阅读</h2>
+<ul>
+<li><a href="https://www.yaoyaolingxian.blog/posts/mihomo-provider-local-cache-path-check/">Mihomo 两份机场订阅用同一个 path？先分清各自的本地副本</a></li>
+</ul>
+<h2 id="heading-3">来源与核验日期</h2>
+<p>核验于 2026-12-12（北京时间）。</p>
+<ul>
+<li><a href="https://wiki.metacubex.one/config/proxy-providers/#overrideadditional-prefix">Mihomo 官方文档｜代理集合与名称前缀</a></li>
+<li><a href="https://wiki.metacubex.one/config/proxy-groups/#use">Mihomo 官方文档｜策略组引入代理集合</a></li>
+</ul>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/tags/subscriptions/"># 订阅管理</a><a href="https://www.yaoyaolingxian.blog/tags/clash/"># Clash</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/chrome-sanitized-har-url-payload-review/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div><div class="article-rail network-rail"><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>FlyBit</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a><a class="ad-card ad-card-mixed" href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer" aria-label="99吧 · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/a9be3d1d-618d-463b-bde0-1d487d2c7be6.png" alt="99吧 · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>99吧</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a></aside></div></div>
+
+</main></div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<span>© @遥遥领先 2026</span>
+<a href="https://www.yaoyaolingxian.blog/posts/about-site/">关于本站与作者</a>
+</footer>
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.yaoyaolingxian.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.yaoyaolingxian.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.yaoyaolingxian.blog/pagefind/" base-url="https://www.yaoyaolingxian.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/a1795407-eedc-47a5-88b1-5099c7141d3c/","pageTitle":"Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-f49c63bc-e1a5-4cf0-b2f5-6e9bc109b533","views":true,"viewsBase":0}</script>
+</body></html>
