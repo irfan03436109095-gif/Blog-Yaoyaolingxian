@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="理解实时通信连接候选与隐私检查的边界。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yaoyaolingxian.blog/tags/webrtc/#collection","@type":"CollectionPage","description":"理解实时通信连接候选与隐私检查的边界。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"代理开启后如何检查隐私：出口 IP、DNS 与 WebRTC 的区别","position":1,"url":"https://www.yaoyaolingxian.blog/posts/dns-webrtc-privacy/"}]},"name":"WebRTC","url":"https://www.yaoyaolingxian.blog/tags/webrtc/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/","name":"遥遥领先性价比机场","position":1},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/tags/webrtc/","name":"WebRTC","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yaoyaolingxian.blog/tags/webrtc/#collection","@type":"CollectionPage","description":"理解实时通信连接候选与隐私检查的边界。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"视频会议只有对方听不清？按方向核对 WebRTC 音频统计","position":1,"url":"https://www.yaoyaolingxian.blog/posts/webrtc-audio-outbound-remote-inbound-check/"},{"@type":"ListItem","name":"代理开启后如何检查隐私：出口 IP、DNS 与 WebRTC 的区别","position":2,"url":"https://www.yaoyaolingxian.blog/posts/dns-webrtc-privacy/"}]},"name":"WebRTC","url":"https://www.yaoyaolingxian.blog/tags/webrtc/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/","name":"遥遥领先性价比机场","position":1},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/tags/webrtc/","name":"WebRTC","position":2}]}]}</script>
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
@@ -64,7 +64,20 @@
 <nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><span aria-current="page">WebRTC</span></li></ol></nav>
 <header class="archive-header"><h1>WebRTC</h1><p>理解实时通信连接候选与隐私检查的边界。</p></header>
 
-<div class="network-columns archive-columns"><div class="content-column"><section class="article-list network-entries" aria-label="文章列表"><article class="article-card network-card">
+<div class="network-columns archive-columns"><div class="content-column"><section class="article-list network-entries" aria-label="文章列表"><article class="article-card network-card has-cover"><figure class="article-cover">
+
+
+
+
+
+
+
+
+
+
+
+<img src="https://www.yaoyaolingxian.blog/assets/media/b26f4a7d-de32-4134-9774-9a03124233b4.webp" width="1200" height="800" alt="视频会议只有对方听不清？按方向核对 WebRTC 音频统计" loading="lazy" decoding="async"></figure>
+<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/webrtc-audio-outbound-remote-inbound-check/">视频会议只有对方听不清？按方向核对 WebRTC 音频统计</a></h2><p class="card-summary">先核对麦克风输入，再使用通话期间的出站和远端入站音频数据核对发送方向。对照同一时段、同一音频流的丢包和抖动，避免用下载测速代替通话验收。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-12-13T09:24:30&#43;08:00">2026-12-13</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/webrtc-audio-outbound-remote-inbound-check/" aria-label="阅读视频会议只有对方听不清？按方向核对 WebRTC 音频统计">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card">
 <div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私与安全</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/dns-webrtc-privacy/">代理开启后如何检查隐私：出口 IP、DNS 与 WebRTC 的区别</a></h2><p class="card-summary">出口 IP 改变不等于所有流量都经过代理。分清网页出口、DNS 解析和 WebRTC 连接，结合客户端记录检查预期路径与实际行为。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot">王牌飞行员</a><time datetime="2026-09-20T00:43:05&#43;08:00">2026-09-20</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/dns-webrtc-privacy/" aria-label="阅读代理开启后如何检查隐私：出口 IP、DNS 与 WebRTC 的区别">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article></section>
 
 </div></div>
