@@ -1,13 +1,12 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>curl 连续两次请求变快，是机场节点加速吗？先核对连接复用 · 遥遥领先性价比机场</title>
-<meta name="description" content="curl 连续请求第二次更快时，先用 num_connects 核对连接复用；理解同一命令与独立进程的区别，再比较机场线路。">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 连续两次请求变快，是机场节点加速吗？先核对连接复用 · 遥遥领先性价比机场</title>
+<meta name="description" content="同一条 curl 命令里，第二次请求快了很多，可能只是沿用了第一次的连接。查看每次传输的 num_connects 和总耗时记录，再与分两次启动 curl 的结果对照。如果首次成功传输时新建了连接，第二次请求成功却显示新建数为零，就要考虑连接复用节省的时间。比较两个机场节点的线路时，尽量让两边都从新连接开始。">
 <meta name="keywords" content="机场线路测试,curl连接复用,num_connects,网络性能">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/">
 <meta property="og:title" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用">
-<meta property="og:description" content="curl 连续请求第二次更快时，先用 num_connects 核对连接复用；理解同一命令与独立进程的区别，再比较机场线路。">
+<meta property="og:description" content="同一条 curl 命令里，第二次请求快了很多，可能只是沿用了第一次的连接。查看每次传输的 num_connects 和总耗时记录，再与分两次启动 curl 的结果对照。如果首次成功传输时新建了连接，第二次请求成功却显示新建数为零，就要考虑连接复用节省的时间。比较两个机场节点的线路时，尽量让两边都从新连接开始。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -15,9 +14,9 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/482effe6-ba60-416e-97c0-2b60bc589e3c.webp"><meta property="og:image:alt" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用">
-<meta name="twitter:description" content="curl 连续请求第二次更快时，先用 num_connects 核对连接复用；理解同一命令与独立进程的区别，再比较机场线路。">
+<meta name="twitter:description" content="同一条 curl 命令里，第二次请求快了很多，可能只是沿用了第一次的连接。查看每次传输的 num_connects 和总耗时记录，再与分两次启动 curl 的结果对照。如果首次成功传输时新建了连接，第二次请求成功却显示新建数为零，就要考虑连接复用节省的时间。比较两个机场节点的线路时，尽量让两边都从新连接开始。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/482effe6-ba60-416e-97c0-2b60bc589e3c.webp">
-<meta name="author" content="加油"><meta property="article:published_time" content="2026-11-08T09:17:50&#43;08:00"><meta property="article:modified_time" content="2026-11-08T09:17:52&#43;08:00"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="网络性能">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-11-08T09:17:50&#43;08:00"><meta property="article:modified_time" content="2026-11-08T09:17:52&#43;08:00"><meta property="article:tag" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用"><meta property="article:tag" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用">
 
 
 
@@ -38,7 +37,7 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/#article","url":"https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/",
-"headline":"curl 连续两次请求变快，是机场节点加速吗？先核对连接复用","description":"curl 连续请求第二次更快时，先用 num_connects 核对连接复用；理解同一命令与独立进程的区别，再比较机场线路。","inLanguage":"zh-CN",
+"headline":"curl 连续两次请求变快，是机场节点加速吗？先核对连接复用","description":"同一条 curl 命令里，第二次请求快了很多，可能只是沿用了第一次的连接。查看每次传输的 num_connects 和总耗时记录，再与分两次启动 curl 的结果对照。如果首次成功传输时新建了连接，第二次请求成功却显示新建数为零，就要考虑连接复用节省的时间。比较两个机场节点的线路时，尽量让两边都从新连接开始。","inLanguage":"zh-CN",
 "datePublished":"2026-11-08T09:17:50+08:00","dateModified":"2026-11-08T09:17:52+08:00",
 "author":{"@type":"Person","name":"加油","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
@@ -50,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,6 +60,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/image-viewer.js"></script>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
+
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -117,6 +117,16 @@
 </ul>
 <p>资料核验日期：2026-11-08。</p>
 </div>
+
+
+
+
+
+
+
+
+
+
 <div class="article-likes" data-pagefind-ignore>
 <button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
@@ -147,7 +157,7 @@
 </button>
 </div>
 <footer class="site-footer">
-<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
 <span>© @遥遥领先 2026</span>
 <a href="https://www.yaoyaolingxian.blog/posts/about-site/">关于本站与作者</a>
 </footer>

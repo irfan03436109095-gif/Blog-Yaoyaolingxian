@@ -1,8 +1,7 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器 · 遥遥领先性价比机场</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器 · 遥遥领先性价比机场</title>
 <meta name="description" content="结合 curl 官方文档和秒表示例，区分 --retry-max-time、--retry-delay 与 --max-time，避免把重试用时算进线路延迟。">
 <meta name="keywords" content="curl 重试时间,--retry-max-time,--max-time,命令行超时,机场测试">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-retry-window-vs-single-attempt-cap/">
@@ -17,7 +16,7 @@
 <meta name="twitter:title" content="curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器">
 <meta name="twitter:description" content="结合 curl 官方文档和秒表示例，区分 --retry-max-time、--retry-delay 与 --max-time，避免把重试用时算进线路延迟。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/5d7c3a2a-ff04-4e65-ad5a-4c610949c299.webp">
-<meta name="author" content="加油"><meta property="article:published_time" content="2026-12-09T09:20:29&#43;08:00"><meta property="article:modified_time" content="2026-12-09T09:21:01&#43;08:00"><meta property="article:tag" content="网络性能"><meta property="article:tag" content="故障排查案例">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-12-09T09:20:29&#43;08:00"><meta property="article:modified_time" content="2026-12-09T09:21:01&#43;08:00"><meta property="article:tag" content="curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器"><meta property="article:tag" content="curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器">
 
 
 
@@ -50,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,6 +60,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/image-viewer.js"></script>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
+
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -144,6 +144,16 @@ curl.exe -q -sS --max-time 6 --retry 2 --retry-delay 8 --retry-max-time 10 -o NU
 <li><a href="https://everything.curl.dev/usingcurl/downloads/retry.html">everything curl 的重试说明</a></li>
 </ul>
 </div>
+
+
+
+
+
+
+
+
+
+
 <div class="article-likes" data-pagefind-ignore>
 <button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
@@ -174,7 +184,7 @@ curl.exe -q -sS --max-time 6 --retry 2 --retry-delay 8 --retry-max-time 10 -o NU
 </button>
 </div>
 <footer class="site-footer">
-<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
 <span>© @遥遥领先 2026</span>
 <a href="https://www.yaoyaolingxian.blog/posts/about-site/">关于本站与作者</a>
 </footer>

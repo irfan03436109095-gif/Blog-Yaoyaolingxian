@@ -1,0 +1,52 @@
+.yaoyao-site .hero-copy h1 span + span { font-size:.86em; margin-top:.14em }
+.yaoyao-site .hero-description { font-size:14px; max-width:33em; text-wrap:pretty }
+.yaoyao-site .hero-secondary { text-decoration:underline; text-underline-offset:5px }
+.yaoyao-site .yy-budget { margin:28px 0 18px; scroll-margin-top:24px; font-size:14px; line-height:1.65; color:var(--text); container:fees / inline-size }
+.yy-budget-title,.yy-paths,.yy-related { display:flex; align-items:center; flex-wrap:wrap; gap:8px 24px }
+.yy-budget-title { justify-content:space-between }
+.yaoyao-site .yy-budget h2 { font-size:clamp(20px,2vw,25px); letter-spacing:-.02em; line-height:1.4; margin:0; border:none; padding:0 }
+.yaoyao-site .yy-lead { margin:8px 0 16px; color:var(--muted) }
+.yaoyao-site :is(.yy-budget,.yy-related) a { color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; text-underline-offset:4px }
+.yaoyao-site :is(.yy-budget,.yy-related) a:hover { text-decoration:underline }
+.yy-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:stretch; gap:22px 30px }
+.yaoyao-site .yy-budget table { display:table; border-collapse:collapse; width:100%; table-layout:fixed; margin:0; font-variant-numeric:tabular-nums; background:transparent }
+.yaoyao-site .yy-budget :is(th,td) { padding:10px; text-align:left; font-size:15px; line-height:1.6; color:var(--text); border:0; border-bottom:1px solid var(--line); background:transparent; vertical-align:middle; font-weight:650; white-space:normal }
+.yaoyao-site .yy-budget thead th { background:var(--soft); color:var(--accent); font-size:14px }
+.yaoyao-site .yy-budget th:first-child { width:30%; font-size:14px }
+.yy-budget small,.yaoyao-site #plan-note { font-size:13px; font-weight:400; color:var(--muted); line-height:1.75; display:block }
+.yaoyao-site #plan-note { margin:14px 0 10px }
+.yy-quote { background:var(--surface); padding:18px 22px; border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow) }
+.yaoyao-site .yy-quote h3 { margin:0 0 12px; font-size:17px; line-height:1.4 }
+.yy-choices:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13px; color:var(--muted) }
+.yy-choices label { display:flex; align-items:center; gap:8px }
+.yy-choices :is(input, select) { background:var(--bg); padding:5px 8px; border:1px solid var(--line); border-radius:6px; color:var(--text); min-height:36px; width:78px; font:inherit; font-size:16px; font-variant-numeric:tabular-nums }
+.yy-choices select { width:62px }
+.yy-choices input[aria-invalid=true] { border-color:#c95438 }
+.yy-out { margin:12px 0 8px; font-variant-numeric:tabular-nums }
+.yaoyao-site .yy-out p { font-size:14px; margin:4px 0; line-height:1.6 }
+.yaoyao-site .yy-out p:first-child { color:var(--muted); font-size:13px }
+.yy-out b { display:inline-block; min-width:3.6em; color:var(--accent) }
+.yy-paths a,.yy-related a { display:inline-flex; align-items:center; gap:6px; min-height:38px }
+.yy-paths a::after,.yy-related a::after { content:"→"; font-weight:400 }
+.yaoyao-site .yy-related { margin:28px 0 16px; padding:16px 0; border-block:1px solid var(--line); font-size:15px; line-height:1.5; gap:5px 22px }
+.yy-related strong { color:var(--text) }
+.yy-related a { font-weight:500 }
+@container fees (max-width:850px) {
+  .yy-grid { grid-template-columns:minmax(0,1fr); gap:16px }
+  .yy-budget td small { display:inline-block; margin-left:6px }
+}
+@container fees (max-width:540px) {
+  .yy-budget td small { display:block; margin:0; font-size:12px }
+  .yaoyao-site .yy-budget :is(th,td) { padding:10px 4px }
+  .yaoyao-site .yy-budget :is(thead th,th:first-child) { font-size:13px }
+  .yy-quote { padding:15px }
+  .yy-choices:not([hidden]) { gap:6px 12px }
+  .yy-paths { display:grid; grid-template-columns:1fr 1fr; gap:4px 6px }
+  .yaoyao-site .yy-paths a { font-size:13px; gap:2px }
+}
+@media(max-width:760px) {
+  .yaoyao-site .hero-copy h1 span + span { font-size:clamp(18px,5.7vw,24px) }
+  .yaoyao-site .hero-description { font-size:13px; max-width:22em }
+  .yaoyao-site .yy-budget { margin-top:22px }
+  .yaoyao-site .yy-related { display:grid; gap:3px }
+}

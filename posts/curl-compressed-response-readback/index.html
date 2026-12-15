@@ -1,13 +1,12 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>curl 下载页面变乱码？核对压缩请求与自动解压 · 遥遥领先性价比机场</title>
-<meta name="description" content="curl 下载 HTML 乱码怎样排查？区分 Accept-Encoding 请求、Content-Encoding 响应与 --compressed 自动解压，再检查字符编码和实际正文。">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 下载页面变乱码？核对压缩请求与自动解压 · 遥遥领先性价比机场</title>
+<meta name="description" content="curl 下载的 HTML 看起来像乱码，先检查请求是否声明接收压缩内容，再看响应头中的 Content-Encoding。使用 --compressed 自动解压后，保存的响应头仍可能保留压缩标记。响应头与正文分开保存，找一个小型公开网页作为对照。核对正文和字符编码，避免重复解压或直接拿文件大小当作传输量。">
 <meta name="keywords" content="机场推荐,curl自动解压,Content-Encoding,网页下载排查">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-compressed-response-readback/">
 <meta property="og:title" content="curl 下载页面变乱码？核对压缩请求与自动解压">
-<meta property="og:description" content="curl 下载 HTML 乱码怎样排查？区分 Accept-Encoding 请求、Content-Encoding 响应与 --compressed 自动解压，再检查字符编码和实际正文。">
+<meta property="og:description" content="curl 下载的 HTML 看起来像乱码，先检查请求是否声明接收压缩内容，再看响应头中的 Content-Encoding。使用 --compressed 自动解压后，保存的响应头仍可能保留压缩标记。响应头与正文分开保存，找一个小型公开网页作为对照。核对正文和字符编码，避免重复解压或直接拿文件大小当作传输量。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/curl-compressed-response-readback/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -15,9 +14,9 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/72efab03-3586-4720-86e1-c8b676c1c143.webp"><meta property="og:image:alt" content="curl 下载页面变乱码？核对压缩请求与自动解压">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="curl 下载页面变乱码？核对压缩请求与自动解压">
-<meta name="twitter:description" content="curl 下载 HTML 乱码怎样排查？区分 Accept-Encoding 请求、Content-Encoding 响应与 --compressed 自动解压，再检查字符编码和实际正文。">
+<meta name="twitter:description" content="curl 下载的 HTML 看起来像乱码，先检查请求是否声明接收压缩内容，再看响应头中的 Content-Encoding。使用 --compressed 自动解压后，保存的响应头仍可能保留压缩标记。响应头与正文分开保存，找一个小型公开网页作为对照。核对正文和字符编码，避免重复解压或直接拿文件大小当作传输量。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/72efab03-3586-4720-86e1-c8b676c1c143.webp">
-<meta name="author" content="加油"><meta property="article:published_time" content="2026-10-08T09:34:53&#43;08:00"><meta property="article:modified_time" content="2026-10-11T22:42:42&#43;08:00"><meta property="article:tag" content="网络性能"><meta property="article:tag" content="故障排查案例">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-10-08T09:34:53&#43;08:00"><meta property="article:modified_time" content="2026-10-11T22:42:42&#43;08:00"><meta property="article:tag" content="curl 下载页面变乱码？核对压缩请求与自动解压"><meta property="article:tag" content="curl 下载页面变乱码？核对压缩请求与自动解压">
 
 
 
@@ -38,7 +37,7 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/curl-compressed-response-readback/#article","url":"https://www.yaoyaolingxian.blog/posts/curl-compressed-response-readback/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/curl-compressed-response-readback/",
-"headline":"curl 下载页面变乱码？核对压缩请求与自动解压","description":"curl 下载 HTML 乱码怎样排查？区分 Accept-Encoding 请求、Content-Encoding 响应与 --compressed 自动解压，再检查字符编码和实际正文。","inLanguage":"zh-CN",
+"headline":"curl 下载页面变乱码？核对压缩请求与自动解压","description":"curl 下载的 HTML 看起来像乱码，先检查请求是否声明接收压缩内容，再看响应头中的 Content-Encoding。使用 --compressed 自动解压后，保存的响应头仍可能保留压缩标记。响应头与正文分开保存，找一个小型公开网页作为对照。核对正文和字符编码，避免重复解压或直接拿文件大小当作传输量。","inLanguage":"zh-CN",
 "datePublished":"2026-10-08T09:34:53+08:00","dateModified":"2026-10-11T22:42:42+08:00",
 "author":{"@type":"Person","name":"加油","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
@@ -50,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,6 +60,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/image-viewer.js"></script>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
+
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -178,6 +178,16 @@
 <p>官方资料核验日期：2026-10-08。本文提供自行操作与记录的方法，不代表本站对某家机场的实测结论。</p>
 
 </div>
+
+
+
+
+
+
+
+
+
+
 <div class="article-likes" data-pagefind-ignore>
 <button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
@@ -208,7 +218,7 @@
 </button>
 </div>
 <footer class="site-footer">
-<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
 <span>© @遥遥领先 2026</span>
 <a href="https://www.yaoyaolingxian.blog/posts/about-site/">关于本站与作者</a>
 </footer>

@@ -1,8 +1,7 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数 · 遥遥领先性价比机场</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数 · 遥遥领先性价比机场</title>
 <meta name="description" content="机场测速请求返回 HTTP 200，却下载到了登录页，是成功还是失败？在公开测试资源上用 curl 记录最终网址、跳转次数、内容类型与保存正文，四项一起验收；区分门户或登录页面、资源内容与预期文件，不只按最终状态码统计测速成功。">
 <meta name="keywords" content="机场推荐,curl测速,重定向排查,最终URL,登录页">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/">
@@ -17,7 +16,7 @@
 <meta name="twitter:title" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数">
 <meta name="twitter:description" content="机场测速请求返回 HTTP 200，却下载到了登录页，是成功还是失败？在公开测试资源上用 curl 记录最终网址、跳转次数、内容类型与保存正文，四项一起验收；区分门户或登录页面、资源内容与预期文件，不只按最终状态码统计测速成功。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/29509e57-9523-4675-b6e8-c5935cb4c6f3.webp">
-<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-04T09:32:20&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:34&#43;08:00"><meta property="article:tag" content="机场推荐"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="故障排查案例">
+<meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-04T09:32:20&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:34&#43;08:00"><meta property="article:tag" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数"><meta property="article:tag" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数"><meta property="article:tag" content="机场测速返回 200 却打开登录页？核对最终 URL 与跳转次数">
 
 
 
@@ -50,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,6 +60,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/image-viewer.js"></script>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
+
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -139,6 +139,16 @@ $LASTEXITCODE
 </ul>
 
 </div>
+
+
+
+
+
+
+
+
+
+
 <div class="article-likes" data-pagefind-ignore>
 <button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
@@ -169,7 +179,7 @@ $LASTEXITCODE
 </button>
 </div>
 <footer class="site-footer">
-<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
 <span>© @遥遥领先 2026</span>
 <a href="https://www.yaoyaolingxian.blog/posts/about-site/">关于本站与作者</a>
 </footer>
