@@ -19,11 +19,11 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yaoyaolingxian.blog/categories/protocols-network/page/2/#collection","@type":"CollectionPage","description":"解释代理协议、线路、DNS 与分流，帮助理解连接过程。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"两份网络测速报告能直接比较吗？延迟、丢包、时段与样本的对照方法","position":1,"url":"https://www.yaoyaolingxian.blog/posts/compare-speedtest-reports-fairly/"},{"@type":"ListItem","name":"TUN 显示已连接，Windows 路由真的切了吗？做一次前后对照","position":2,"url":"https://www.yaoyaolingxian.blog/posts/windows-tun-default-route-check/"},{"@type":"ListItem","name":"curl 的 remote_ip 是机场出口吗？分清连接地址与服务端观察","position":3,"url":"https://www.yaoyaolingxian.blog/posts/curl-remote-ip-proxy-peer/"},{"@type":"ListItem","name":"curl 显示 0 号退出码却是 404？分清传输成功与 HTTP 失败","position":4,"url":"https://www.yaoyaolingxian.blog/posts/curl-http-status-exit-code/"},{"@type":"ListItem","name":"同一节点第二次握手更快？TLS 会话恢复会影响测速","position":5,"url":"https://www.yaoyaolingxian.blog/posts/tls-session-resumption-timing/"},{"@type":"ListItem","name":"节点慢在 DNS、连接还是首字节？用 curl 拆分耗时","position":6,"url":"https://www.yaoyaolingxian.blog/posts/curl-stage-timing-check/"},{"@type":"ListItem","name":"网页聊天能打开却一直连接中？看懂 WebSocket 101 握手","position":7,"url":"https://www.yaoyaolingxian.blog/posts/websocket-101-proxy-check/"},{"@type":"ListItem","name":"规则、全局、直连模式怎么选？代理分流的判断与排错","position":8,"url":"https://www.yaoyaolingxian.blog/posts/rule-global-direct/"},{"@type":"ListItem","name":"代理 DNS 怎么工作：节点解析、网站解析与 Fake-IP 入门","position":9,"url":"https://www.yaoyaolingxian.blog/posts/proxy-dns-explained/"},{"@type":"ListItem","name":"Hysteria 2 与 QUIC 是什么？UDP 网络下的适用条件与排查","position":10,"url":"https://www.yaoyaolingxian.blog/posts/quic-hysteria2/"}]},"name":"协议与网络 · 第 2 页","url":"https://www.yaoyaolingxian.blog/categories/protocols-network/page/2/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/","name":"遥遥领先性价比机场","position":1},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/categories/protocols-network/","name":"协议与网络","position":2},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/categories/protocols-network/page/2/","name":"第 2 页","position":3}]}]}</script>
 
-<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -36,6 +36,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
 
+
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-RMWB4R3DHD" data-site-hosts="www.yaoyaolingxian.blog"></script></head>
@@ -43,7 +44,7 @@
 <body class="yaoyao-site"><a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#076052"/><path d="M7 23L18 10L22 15M14 26L26 12L29 16" stroke="#91f7c7" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="24" r="2.8" fill="#fff"/></svg><span>遥遥领先<small>性价比机场</small></span></a>
 <nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
 <a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
 <button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
@@ -62,8 +63,18 @@
 <main id="main" tabindex="-1" class="network-workspace">
 
 <nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a></li><li><span aria-current="page">第 2 页</span></li></ol></nav>
-<header class="archive-header"><h1>协议与网络 · 第 2 页</h1><p>解释代理协议、线路、DNS 与分流，帮助理解连接过程。</p></header>
 
+
+<header class="archive-header"><h1>协议与网络 · 第 2 页</h1><p>解释代理协议、线路、DNS 与分流，帮助理解连接过程。</p>
+<nav class="yy-paths" aria-label="浏览其他内容">
+<a href="https://www.yaoyaolingxian.blog/">浏览首页</a>
+<a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">机场选购指南</a>
+<a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a>
+<a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a>
+<a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a>
+<a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私与安全</a>
+<a href="https://www.yaoyaolingxian.blog/categories/risk-observations/">风险观察</a>
+</nav></header>
 
 <div class="network-columns archive-columns"><div class="content-column"><section class="article-list network-entries" aria-label="文章列表"><article class="article-card network-card">
 <div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/compare-speedtest-reports-fairly/">两份网络测速报告能直接比较吗？延迟、丢包、时段与样本的对照方法</a></h2><p class="card-summary">两份测速图数字差很多，不一定能直接排高低。先对齐目标、方法和负载，再逐项核对丢包口径、日期时段、发包数量与完整轮次。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-25T15:50:36&#43;08:00">2026-10-25</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/compare-speedtest-reports-fairly/" aria-label="阅读两份网络测速报告能直接比较吗？延迟、丢包、时段与样本的对照方法">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
@@ -102,6 +113,7 @@
 <div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/quic-hysteria2/">Hysteria 2 与 QUIC 是什么？UDP 网络下的适用条件与排查</a></h2><p class="card-summary">理解 Hysteria 2、QUIC 与 UDP 的关系，判断当前网络是否适用，并通过最小对照测试区分协议兼容、网络限制与带宽设置问题。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot">王牌飞行员</a><time datetime="2026-09-20T00:37:49&#43;08:00">2026-09-20</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/quic-hysteria2/" aria-label="阅读Hysteria 2 与 QUIC 是什么？UDP 网络下的适用条件与排查">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article></section>
 <nav class="pagination" aria-label="分页"><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">← 上一页</a><span>2 / 3</span><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/page/3/">下一页 →</a></nav>
 </div></div>
+
 </main></div></div>
 <footer class="site-footer">
 <nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>

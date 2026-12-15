@@ -19,11 +19,11 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yaoyaolingxian.blog/categories/troubleshooting/page/3/#collection","@type":"CollectionPage","description":"按错误现象和对照测试，定位订阅、连接和网络性能问题。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"浏览器走机场、其他软件却直连？检查 PAC 自动代理规则","position":1,"url":"https://www.yaoyaolingxian.blog/posts/pac-direct-proxy-debug/"},{"@type":"ListItem","name":"电脑同时连Wi-Fi和网线，curl怎样限定本地地址做对照？","position":2,"url":"https://www.yaoyaolingxian.blog/posts/curl-interface-network-path-test/"},{"@type":"ListItem","name":"curl 的连接超时和总超时怎么设？别把两种等待混在一起","position":3,"url":"https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/"},{"@type":"ListItem","name":"命令行为什么绕过机场代理？检查 NO_PROXY 与代理环境变量","position":4,"url":"https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/"},{"@type":"ListItem","name":"网页提示 407 Proxy Authentication Required 怎么办？代理认证排查","position":5,"url":"https://www.yaoyaolingxian.blog/posts/proxy-407-authentication-check/"},{"@type":"ListItem","name":"换了机场节点网页还是旧内容？缓存与304响应的排查方法","position":6,"url":"https://www.yaoyaolingxian.blog/posts/proxy-browser-cache-304-check/"},{"@type":"ListItem","name":"机场代理下载中断后能续传吗？Range、206与文件一致性检查","position":7,"url":"https://www.yaoyaolingxian.blog/posts/proxy-download-resume-check/"},{"@type":"ListItem","name":"公共Wi-Fi登录页打不开？先完成门户认证，再检查机场代理","position":8,"url":"https://www.yaoyaolingxian.blog/posts/captive-wifi-proxy-login/"},{"@type":"ListItem","name":"代理客户端提示证书错误怎么办？系统时间、服务器名称与 TLS 排查","position":9,"url":"https://www.yaoyaolingxian.blog/posts/proxy-tls-certificate-errors/"},{"@type":"ListItem","name":"网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断","position":10,"url":"https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/"}]},"name":"故障排查 · 第 3 页","url":"https://www.yaoyaolingxian.blog/categories/troubleshooting/page/3/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/","name":"遥遥领先性价比机场","position":1},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/categories/troubleshooting/","name":"故障排查","position":2},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/categories/troubleshooting/page/3/","name":"第 3 页","position":3}]}]}</script>
 
-<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -36,6 +36,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
 
+
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-RMWB4R3DHD" data-site-hosts="www.yaoyaolingxian.blog"></script></head>
@@ -43,7 +44,7 @@
 <body class="yaoyao-site"><a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#076052"/><path d="M7 23L18 10L22 15M14 26L26 12L29 16" stroke="#91f7c7" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="24" r="2.8" fill="#fff"/></svg><span>遥遥领先<small>性价比机场</small></span></a>
 <nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
 <a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
 <button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
@@ -62,8 +63,18 @@
 <main id="main" tabindex="-1" class="network-workspace">
 
 <nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a></li><li><span aria-current="page">第 3 页</span></li></ol></nav>
-<header class="archive-header"><h1>故障排查 · 第 3 页</h1><p>按错误现象和对照测试，定位订阅、连接和网络性能问题。</p></header>
 
+
+<header class="archive-header"><h1>故障排查 · 第 3 页</h1><p>按错误现象和对照测试，定位订阅、连接和网络性能问题。</p>
+<nav class="yy-paths" aria-label="浏览其他内容">
+<a href="https://www.yaoyaolingxian.blog/">浏览首页</a>
+<a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">机场选购指南</a>
+<a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a>
+<a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a>
+<a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a>
+<a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私与安全</a>
+<a href="https://www.yaoyaolingxian.blog/categories/risk-observations/">风险观察</a>
+</nav></header>
 
 <div class="network-columns archive-columns"><div class="content-column"><section class="article-list network-entries" aria-label="文章列表"><article class="article-card network-card">
 <div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/pac-direct-proxy-debug/">浏览器走机场、其他软件却直连？检查 PAC 自动代理规则</a></h2><p class="card-summary">解释PAC的FindProxyForURL如何返回代理或直连，用脚本来源、规则命中和固定代理对照定位应用路径差异。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot">王牌飞行员</a><time datetime="2026-10-02T09:08:36&#43;08:00">2026-10-02</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/pac-direct-proxy-debug/" aria-label="阅读浏览器走机场、其他软件却直连？检查 PAC 自动代理规则">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card">
@@ -78,6 +89,7 @@
 <div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/">网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断</a></h2><p class="card-summary">小请求正常、大文件上传或部分页面卡住时，可以把 MTU 列为候选原因。本文说明路径 MTU 的作用、诊断边界与可恢复的测试方法。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot">王牌飞行员</a><time datetime="2026-09-20T00:44:39&#43;08:00">2026-09-20</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/" aria-label="阅读网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article></section>
 <nav class="pagination" aria-label="分页"><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/page/2/">← 上一页</a><span>3 / 4</span><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/page/4/">下一页 →</a></nav>
 </div></div>
+
 </main></div></div>
 <footer class="site-footer">
 <nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>

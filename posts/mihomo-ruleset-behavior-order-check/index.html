@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="Mihomo 规则集下载成功却没命中？先核对内容格式和规则顺序">
 <meta name="twitter:description" content="Mihomo 规则集已更新但机场分流不生效？检查 domain、ipcidr、classical 的条目格式、RULE-SET 名称和顺序，再用一条命中与负对照验证。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/21ab0d04-6d38-49da-aac6-339e4fce7f89.webp">
-<meta name="author" content="加油"><meta property="article:published_time" content="2026-11-25T09:19:32&#43;08:00"><meta property="article:modified_time" content="2026-11-25T09:19:42&#43;08:00"><meta property="article:tag" content="Mihomo 规则集下载成功却没命中？先核对内容格式和规则顺序"><meta property="article:tag" content="Mihomo 规则集下载成功却没命中？先核对内容格式和规则顺序"><meta property="article:tag" content="Mihomo 规则集下载成功却没命中？先核对内容格式和规则顺序">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-11-25T09:19:32&#43;08:00"><meta property="article:modified_time" content="2026-11-25T09:19:42&#43;08:00"><meta property="article:tag" content="路由分流"><meta property="article:tag" content="Clash"><meta property="article:tag" content="故障排查案例">
 
 
 
@@ -45,11 +45,11 @@
 },{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"Mihomo 规则集下载成功却没命中？先核对内容格式和规则顺序","item":"https://www.yaoyaolingxian.blog/posts/mihomo-ruleset-behavior-order-check/"}]}]}</script>
 
 
-<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,6 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -69,7 +70,7 @@
 <body class="yaoyao-site article-page"><a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#076052"/><path d="M7 23L18 10L22 15M14 26L26 12L29 16" stroke="#91f7c7" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="24" r="2.8" fill="#fff"/></svg><span>遥遥领先<small>性价比机场</small></span></a>
 <nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
 <a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
 <button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
@@ -92,11 +93,19 @@
 <div class="network-columns reading-columns"><div class="reading-content">
 <article data-pagefind-body>
 <header class="article-header">
-<div class="eyebrow" data-pagefind-ignore>网络手记</div>
+<div class="eyebrow" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/#plan-cost">套餐费用试算</a>　/　<a href="https://www.yaoyaolingxian.blog/#read-guides">使用指南</a></div>
 <h1 data-pagefind-meta="title">Mihomo 规则集下载成功却没命中？先核对内容格式和规则顺序</h1>
-<div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou" rel="author">加油</a><time datetime="2026-11-25T09:19:32&#43;08:00">2026-11-25</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou" rel="author">加油</a><time datetime="2026-11-25T09:19:32&#43;08:00">发布于 2026-11-25</time><span><span id="page-views">—</span> 次阅读</span></div>
 <div class="chips" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a></div>
 </header>
+
+
+
+
+
+
+<details id="yy-contents" hidden data-pagefind-ignore><summary>本文目录</summary><nav aria-label="文章章节"></nav></details>
+
 <div class="prose">
 <p>机场客户端里规则集的更新时间变了，访问网站时却还是走原来的策略组。<strong>下载或更新成功、核心读取规则集、这次连接命中规则是三条不同证据。</strong> 下面只针对使用 Mihomo 核心的规则模式；别拿另一个客户端的菜单或配置语法硬套。</p>
 <h2 id="heading">先看文件写的是什么条目</h2>
@@ -116,14 +125,11 @@
 <p>资料核验于 2026-11-25：<a href="https://wiki.metacubex.one/en/config/rule-providers/">Mihomo 规则提供者配置</a>、<a href="https://wiki.metacubex.one/en/config/rule-providers/content/">规则文件内容格式</a>、<a href="https://wiki.metacubex.one/en/config/rules/">路由规则及匹配优先级</a>。</p>
 </div>
 
-
-
-
-
-
-
-
-
+<nav class="yy-related" aria-label="相关阅读" data-pagefind-ignore><strong>相关阅读</strong>
+<a href="https://www.yaoyaolingxian.blog/posts/mihomo-no-resolve-ip-rule-check/">IP 规则何时触发 DNS</a>
+<a href="https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/">按入站名称匹配规则</a>
+<a href="https://www.yaoyaolingxian.blog/posts/rule-global-direct/">规则、全局与直连模式</a>
+</nav>
 
 <div class="article-likes" data-pagefind-ignore>
 <button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
@@ -135,7 +141,7 @@
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/mihomo-store-selected-restart-check/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/wsl2-windows-auto-proxy-check/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>

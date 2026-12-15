@@ -19,11 +19,11 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yaoyaolingxian.blog/tags/network-performance/#collection","@type":"CollectionPage","description":"分析延迟、吞吐量、抖动及持续使用体验。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"视频会议只有对方听不清？按方向核对 WebRTC 音频统计","position":1,"url":"https://www.yaoyaolingxian.blog/posts/webrtc-audio-outbound-remote-inbound-check/"},{"@type":"ListItem","name":"curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器","position":2,"url":"https://www.yaoyaolingxian.blog/posts/curl-retry-window-vs-single-attempt-cap/"},{"@type":"ListItem","name":"Git 下载慢一阵就断？先核对低速阈值和持续时间","position":3,"url":"https://www.yaoyaolingxian.blog/posts/git-http-low-speed-time-window-check/"},{"@type":"ListItem","name":"同一网站偶尔慢，怎样用 curl 分开检查 IPv4 与 IPv6 路径？","position":4,"url":"https://www.yaoyaolingxian.blog/posts/ipv4-ipv6-curl-path-compare/"},{"@type":"ListItem","name":"代理端口显示已启动，为什么只有本机能连？核对监听地址与进程","position":5,"url":"https://www.yaoyaolingxian.blog/posts/windows-proxy-listener-address/"},{"@type":"ListItem","name":"curl 连续两次请求变快，是机场节点加速吗？先核对连接复用","position":6,"url":"https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/"},{"@type":"ListItem","name":"机场多线程测速很快，单个下载却慢？用两任务对照核验并发收益","position":7,"url":"https://www.yaoyaolingxian.blog/posts/parallel-transfer-speed-comparison/"},{"@type":"ListItem","name":"机场套餐100Mbps和1000Mbps怎么选？先算并发需求，再看真实瓶颈","position":8,"url":"https://www.yaoyaolingxian.blog/posts/100mbps-vs-1000mbps-proxy-plan/"},{"@type":"ListItem","name":"两份网络测速报告能直接比较吗？延迟、丢包、时段与样本的对照方法","position":9,"url":"https://www.yaoyaolingxian.blog/posts/compare-speedtest-reports-fairly/"},{"@type":"ListItem","name":"TUN 显示已连接，Windows 路由真的切了吗？做一次前后对照","position":10,"url":"https://www.yaoyaolingxian.blog/posts/windows-tun-default-route-check/"}]},"name":"网络性能","url":"https://www.yaoyaolingxian.blog/tags/network-performance/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/","name":"遥遥领先性价比机场","position":1},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/tags/network-performance/","name":"网络性能","position":2}]}]}</script>
 
-<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -36,6 +36,7 @@
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
 
+
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-RMWB4R3DHD" data-site-hosts="www.yaoyaolingxian.blog"></script></head>
@@ -43,7 +44,7 @@
 <body class="yaoyao-site"><a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#076052"/><path d="M7 23L18 10L22 15M14 26L26 12L29 16" stroke="#91f7c7" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="24" r="2.8" fill="#fff"/></svg><span>遥遥领先<small>性价比机场</small></span></a>
 <nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
 <a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
 <button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
@@ -62,8 +63,18 @@
 <main id="main" tabindex="-1" class="network-workspace">
 
 <nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><span aria-current="page">网络性能</span></li></ol></nav>
-<header class="archive-header"><h1>网络性能</h1><p>分析延迟、吞吐量、抖动及持续使用体验。</p></header>
 
+
+<header class="archive-header"><h1>网络性能</h1><p>分析延迟、吞吐量、抖动及持续使用体验。</p>
+<nav class="yy-paths" aria-label="浏览其他内容">
+<a href="https://www.yaoyaolingxian.blog/">浏览首页</a>
+<a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">机场选购指南</a>
+<a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a>
+<a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a>
+<a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a>
+<a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私与安全</a>
+<a href="https://www.yaoyaolingxian.blog/categories/risk-observations/">风险观察</a>
+</nav></header>
 
 <div class="network-columns archive-columns"><div class="content-column"><section class="article-list network-entries" aria-label="文章列表"><article class="article-card network-card has-cover"><figure class="article-cover">
 
@@ -186,6 +197,7 @@
 <div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/windows-tun-default-route-check/">TUN 显示已连接，Windows 路由真的切了吗？做一次前后对照</a></h2><p class="card-summary">用只读 PowerShell 命令比较 TUN 开启前后的 IPv4、IPv6 默认路由，再用实际应用任务验收。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-14T09:26:24&#43;08:00">2026-10-14</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/windows-tun-default-route-check/" aria-label="阅读TUN 显示已连接，Windows 路由真的切了吗？做一次前后对照">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article></section>
 <nav class="pagination" aria-label="分页"><span></span><span>1 / 3</span><a href="https://www.yaoyaolingxian.blog/tags/network-performance/page/2/">下一页 →</a></nav>
 </div></div>
+
 </main></div></div>
 <footer class="site-footer">
 <nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>

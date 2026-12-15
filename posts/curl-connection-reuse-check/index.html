@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用">
 <meta name="twitter:description" content="同一条 curl 命令里，第二次请求快了很多，可能只是沿用了第一次的连接。查看每次传输的 num_connects 和总耗时记录，再与分两次启动 curl 的结果对照。如果首次成功传输时新建了连接，第二次请求成功却显示新建数为零，就要考虑连接复用节省的时间。比较两个机场节点的线路时，尽量让两边都从新连接开始。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/482effe6-ba60-416e-97c0-2b60bc589e3c.webp">
-<meta name="author" content="加油"><meta property="article:published_time" content="2026-11-08T09:17:50&#43;08:00"><meta property="article:modified_time" content="2026-11-08T09:17:52&#43;08:00"><meta property="article:tag" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用"><meta property="article:tag" content="curl 连续两次请求变快，是机场节点加速吗？先核对连接复用">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-11-08T09:17:50&#43;08:00"><meta property="article:modified_time" content="2026-11-08T09:17:52&#43;08:00"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="网络性能">
 
 
 
@@ -45,11 +45,11 @@
 },{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"curl 连续两次请求变快，是机场节点加速吗？先核对连接复用","item":"https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/"}]}]}</script>
 
 
-<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,6 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -69,7 +70,7 @@
 <body class="yaoyao-site article-page"><a class="skip" href="#main">跳到正文</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#076052"/><path d="M7 23L18 10L22 15M14 26L26 12L29 16" stroke="#91f7c7" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="24" r="2.8" fill="#fff"/></svg><span>遥遥领先<small>性价比机场</small></span></a>
 <nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
 <a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
 <button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
@@ -92,11 +93,19 @@
 <div class="network-columns reading-columns"><div class="reading-content">
 <article data-pagefind-body>
 <header class="article-header">
-<div class="eyebrow" data-pagefind-ignore>网络手记</div>
+<div class="eyebrow" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/#plan-cost">套餐费用试算</a>　/　<a href="https://www.yaoyaolingxian.blog/#read-guides">使用指南</a></div>
 <h1 data-pagefind-meta="title">curl 连续两次请求变快，是机场节点加速吗？先核对连接复用</h1>
-<div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou" rel="author">加油</a><time datetime="2026-11-08T09:17:50&#43;08:00">2026-11-08</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou" rel="author">加油</a><time datetime="2026-11-08T09:17:50&#43;08:00">发布于 2026-11-08</time><span><span id="page-views">—</span> 次阅读</span></div>
 <div class="chips" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a></div>
 </header>
+
+
+
+
+
+
+<details id="yy-contents" hidden data-pagefind-ignore><summary>本文目录</summary><nav aria-label="文章章节"></nav></details>
+
 <div class="prose">
 <h2 id="curl-">curl 连续两次请求变快，是机场节点加速吗？先核对连接复用</h2>
 <p>用 curl 比较机场线路时，第二次请求更快，不一定是节点忽然变快。curl 官方手册说明，同一次命令里请求多个 URL 时可能复用连接，减少重新连接和握手；不同的 curl 进程之间则不能复用这条连接。先弄清测试方式，再解释时间差。</p>
@@ -118,14 +127,11 @@
 <p>资料核验日期：2026-11-08。</p>
 </div>
 
-
-
-
-
-
-
-
-
+<nav class="yy-related" aria-label="相关阅读" data-pagefind-ignore><strong>相关阅读</strong>
+<a href="https://www.yaoyaolingxian.blog/posts/tls-session-resumption-timing/">TLS 会话恢复与测速</a>
+<a href="https://www.yaoyaolingxian.blog/posts/curl-stage-timing-check/">curl 各阶段耗时拆解</a>
+<a href="https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/">HTTP/1.1 与 HTTP/2 对照</a>
+</nav>
 
 <div class="article-likes" data-pagefind-ignore>
 <button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
@@ -137,7 +143,7 @@
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/low-frequency-airport-subscription-first-connection-guide/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/curl-resolve-target-ip-check/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>
