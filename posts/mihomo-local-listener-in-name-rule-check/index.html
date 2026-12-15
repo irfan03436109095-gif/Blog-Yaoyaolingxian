@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？ · 遥遥领先性价比机场</title>
+<meta name="description" content="Mihomo 本机两个端口怎样验收？用 listeners 的 name、listen、port、IN-NAME 规则和单次请求核对应用真正进入的监听入口。">
+<meta name="keywords" content="Mihomo listeners,IN-NAME,本机代理端口,规则模式,机场客户端">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/">
+<meta property="og:title" content="Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？">
+<meta property="og:description" content="Mihomo 本机两个端口怎样验收？用 listeners 的 name、listen、port、IN-NAME 规则和单次请求核对应用真正进入的监听入口。">
+<meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="遥遥领先性价比机场">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/3586316c-cc6a-4e25-b7ff-03f60535eab3.webp"><meta property="og:image:alt" content="Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？">
+<meta name="twitter:description" content="Mihomo 本机两个端口怎样验收？用 listeners 的 name、listen、port、IN-NAME 规则和单次请求核对应用真正进入的监听入口。">
+<meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/3586316c-cc6a-4e25-b7ff-03f60535eab3.webp">
+<meta name="author" content="加油"><meta property="article:published_time" content="2026-12-15T09:22:36&#43;08:00"><meta property="article:modified_time" content="2026-12-15T09:23:07&#43;08:00"><meta property="article:tag" content="路由分流"><meta property="article:tag" content="Clash">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{
+"@context":"https://schema.org","@graph":[{
+"@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/#article","url":"https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/",
+"headline":"Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？","description":"Mihomo 本机两个端口怎样验收？用 listeners 的 name、listen、port、IN-NAME 规则和单次请求核对应用真正进入的监听入口。","inLanguage":"zh-CN",
+"datePublished":"2026-12-15T09:22:36+08:00","dateModified":"2026-12-15T09:23:07+08:00",
+"author":{"@type":"Person","name":"加油","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou"},
+"publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
+,"image":["https://www.yaoyaolingxian.blog/assets/media/3586316c-cc6a-4e25-b7ff-03f60535eab3.webp"]
+},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？","item":"https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/"}]}]}</script>
+
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
+<link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/artalk.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/artalk.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/theme.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/reader.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/viewer.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
+
+<style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
+
+<script defer src="https://www.yaoyaolingxian.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-RMWB4R3DHD" data-site-hosts="www.yaoyaolingxian.blog"></script></head>
+
+<body class="yaoyao-site article-page"><a class="skip" href="#main">跳到正文</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://www.yaoyaolingxian.blog/"><img src="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp" alt="" width="38" height="38"><span>遥遥领先性价比机场</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://www.yaoyaolingxian.blog/">首页</a><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">机场推荐</a><a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">选购指南</a><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a><a href="https://www.yaoyaolingxian.blog/categories/protocols-network/">协议与网络</a><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">常见问题</a><a href="https://www.yaoyaolingxian.blog/categories/privacy-security/">隐私安全</a></nav>
+<a class="search-toggle" href="https://www.yaoyaolingxian.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="network-workspace network-reading" data-has-toc="false">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><span aria-current="page">Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？</span></li></ol></nav>
+
+<div class="network-columns reading-columns"><div class="reading-content">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>网络手记</div>
+<h1 data-pagefind-meta="title">Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？</h1>
+<div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou" rel="author">加油</a><time datetime="2026-12-15T09:22:36&#43;08:00">2026-12-15</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div>
+</header>
+<div class="prose">
+<p>Mihomo 的两个监听端口都能打开网页时，要确认应用走哪一个，就看本次请求进了哪个命名入口。应用使用地址和端口连接本机，Mihomo 的 <code>IN-NAME</code> 规则匹配监听项的名称。有了这两条记录，换端口后即使出口相同，也能核对入口是否改变。</p>
+<p><img src="https://www.yaoyaolingxian.blog/assets/media/3586316c-cc6a-4e25-b7ff-03f60535eab3.webp" alt="两个本机应用经独立的路径进入同一代理程序的两个监听端口"></p>
+<p><em>示意图｜应用按端口进入本机监听，规则可再用监听名称区分这一请求。</em></p>
+<h2 id="heading">先把入口名称和端口一一对应</h2>
+<p>下面是本机试验用的配置片段，两个示例端口需要先确认未被占用。配置保存在自己控制的临时副本。HTTP 代理栏只填本机地址以及对应端口，避开同时改系统代理、节点或 TUN。</p>
+<pre><code class="language-yaml">listeners:
+  - name: local-check-a
+    type: mixed
+    listen: 127.0.0.1
+    port: 17890
+  - name: local-check-b
+    type: mixed
+    listen: 127.0.0.1
+    port: 17891
+</code></pre>
+<p>Mihomo 文档中的 <code>name</code> 供入站规则匹配，<code>listen</code> 是监听地址，<code>port</code> 是本机连接端口。只在这台电脑做测试时使用回环地址。应用界面里填的是连接端口，规则则写与 <code>name</code> 完全一致的名称。需要核对端口是否确由 Mihomo 监听，可看本站的<a href="https://www.yaoyaolingxian.blog/posts/windows-proxy-listener-address/">本机监听地址与进程核对方法</a>。</p>
+<h2 id="heading-1">保持目标网页不变，用规则命中做对照</h2>
+<p>在临时副本里使用规则模式，保留监听项对全局规则的默认行为，即这次示例不为监听项单独指定 <code>proxy</code> 或 <code>rule</code>。可在该副本的 <code>rules</code> 较前位置依次放入 <code>IN-NAME,local-check-a,DIRECT</code>、<code>IN-NAME,local-check-b,DIRECT</code>。这里用直连动作控制实验变量，两条规则只用来区分入口。Mihomo 按从上往下的顺序匹配，需避免更靠前的泛匹配提前收走这条测试请求。</p>
+<ol>
+<li>用支持显式 HTTP 代理的测试应用，把代理指向本机 17890，发起一条新的公开网页请求。检查面板连接详情或本机日志是否能认出 <code>local-check-a</code> 的规则命中。</li>
+<li>换到 17891，确保应用会新建连接，再发起同一请求。记录对应的 <code>local-check-b</code> 命中。已有连接和缓存会让单独按刷新看不到新条目。</li>
+<li>两次都能加载却没有两个不同的命中记录时，查应用是否采用了本次代理地址、客户端最后加载的是哪个配置副本、规则模式是否生效，以及是否存在更靠前的匹配。区分“端口接受连接”和“应用本次确实经过它”。</li>
+<li>最后把测试应用和客户端都恢复到正常设置。留存入口名、端口、请求时间和规则名就够了，配置里的订阅、密钥和私人访问记录无需加入截图。</li>
+</ol>
+<h2 id="heading-2">来源与核验日期</h2>
+<p>核验于 2026-12-15（北京时间）。</p>
+<ul>
+<li><a href="https://wiki.metacubex.one/en/config/inbound/listeners/">Mihomo 官方文档：自定义监听的通用字段</a></li>
+<li><a href="https://wiki.metacubex.one/en/config/inbound/listeners/mixed/">Mihomo 官方文档：mixed 监听实例</a></li>
+<li><a href="https://wiki.metacubex.one/en/config/rules/">Mihomo 官方文档：IN-NAME 与规则优先级</a></li>
+</ul>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+<div class="article-tags" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/tags/routing/"># 路由分流</a><a href="https://www.yaoyaolingxian.blog/tags/clash/"># Clash</a></div>
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/airport-recommendation-guide/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/mihomo-group-provider-health-check-lazy-scope/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div><div class="article-rail network-rail"><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>FlyBit</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a><a class="ad-card ad-card-mixed" href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="sponsored noopener noreferrer" aria-label="99吧 · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/a9be3d1d-618d-463b-bde0-1d487d2c7be6.png" alt="99吧 · 内容页侧边邀请入口" loading="lazy" decoding="async">
+<div class="ad-copy"><h3>99吧</h3>
+<p>先看当前试用与套餐，再决定是否适合自己。</p>
+<h6>推广链接 · 资格与费用以服务方页面为准</h6>
+</div>
+</a></aside></div></div>
+
+</main></div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="noopener noreferrer">FlyBit</a><a href="https://99ba.net/#/register?code=sExBbdk9" target="_blank" rel="noopener noreferrer">99吧</a><a href="https://t.me/five_91" target="_blank" rel="noopener noreferrer">Telegram联系</a><a href="https://t.me/RouteRadarCN" target="_blank" rel="noopener noreferrer">Telegram频道</a></nav>
+<span>© @遥遥领先 2026</span>
+<a href="https://www.yaoyaolingxian.blog/posts/about-site/">关于本站与作者</a>
+</footer>
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://www.yaoyaolingxian.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://www.yaoyaolingxian.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://www.yaoyaolingxian.blog/pagefind/" base-url="https://www.yaoyaolingxian.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/7558acc6-0a69-4146-9d2c-82432db25e08/","pageTitle":"Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-f49c63bc-e1a5-4cf0-b2f5-6e9bc109b533","views":true,"viewsBase":0}</script>
+</body></html>
