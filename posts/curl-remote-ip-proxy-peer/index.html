@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -142,10 +142,14 @@
 <p><a href="https://curl.se/docs/manpage.html#-w">curl 参数手册</a>将 remote_ip 定义为最近一次连接的远端 IP。<a href="https://everything.curl.dev/usingcurl/proxies/http.html">官方 HTTP 代理说明</a>指出，使用该代理时 curl 连接代理而非直接连接目标服务器。因此，在显式连接本机代理的场景，把回环对端解释为机场出口是不成立的。</p>
 <h2 id="heading-1">先观察一个明确的本地代理请求</h2>
 <p>以下为 Windows PowerShell 示例。先核对客户端实际 HTTP 端口，再修改变量，不把示例值当默认配置。</p>
-<pre><code class="language-powershell">$proxyPort = 7890 # 按当前 HTTP 代理入口修改
-curl.exe -q --noproxy 'localhost' --proxy &quot;http://127.0.0.1:$proxyPort&quot; --connect-timeout 10 --max-time 20 -sS -o NUL -w 'peer=%{remote_ip}:%{remote_port} HTTP=%{http_code}
-' 'https://example.com/'
-$LASTEXITCODE
+<pre><code class="language-powershell">$proxyPort = 7890 # 按当前 HTTP 代理入口修改
+
+curl.exe -q --noproxy 'localhost' --proxy &quot;http://127.0.0.1:$proxyPort&quot; --connect-timeout 10 --max-time 20 -sS -o NUL -w 'peer=%{remote_ip}:%{remote_port} HTTP=%{http_code}
+
+' 'https://example.com/'
+
+$LASTEXITCODE
+
 </code></pre>
 <p>示例将代理绕过列表限定为 localhost，目标 example.com 不匹配该项，并保留网站证书验证。若改变测试域名，也要核对绕过列表，不能把参数条件不同写成节点实测差异。</p>
 <p>观察并记录对端、响应状态与客户端连接记录。回环地址能帮助确认 curl 接入了指定的本地入口；请求后续是否通过预期节点、是否被规则直连，需要继续查看客户端，而不是仅凭这一字段下结论。</p>

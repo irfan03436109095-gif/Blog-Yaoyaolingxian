@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -116,9 +116,12 @@
 <p>根据 <a href="https://curl.se/docs/manpage.html">curl 官方手册</a>，<code>-q</code> 或 <code>--disable</code> 必须放在第一个命令参数，才能关闭默认 curl 配置文件的读取。</p>
 <p>它不等于“清空全部网络设置”。你显式传入的 <code>--config</code>、命令参数以及适用的环境代理变量仍需分别核对。也不要把 <code>-q</code> 放在命令末尾后，误以为已经完成同样的对照。</p>
 <h2 id="heading">先运行一条参数明确的只读请求</h2>
-<pre><code class="language-powershell">curl.exe -q --show-error --max-time 20 --output NUL --write-out &quot;HTTP:%{http_code}\n&quot; https://example.com/
-$requestExit = $LASTEXITCODE
-$requestExit
+<pre><code class="language-powershell">curl.exe -q --show-error --max-time 20 --output NUL --write-out &quot;HTTP:%{http_code}\n&quot; https://example.com/
+
+$requestExit = $LASTEXITCODE
+
+$requestExit
+
 </code></pre>
 <p>示例只发一次小型公开 GET，没有账号凭据，也没有指定自动重试或跟随重定向。环境代理可能仍然生效；如果要判断真实出站路径，还需结合当前客户端的接管设置。</p>
 <p>不要为了比较而先执行一个内容未知的默认配置。它可能包含你已忘记的认证、文件输出或其他操作选项。已有异常请求记录可作为线索，先阅读本机配置，再决定如何恢复需要的参数。</p>

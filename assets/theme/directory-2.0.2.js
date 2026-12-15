@@ -1,4 +1,11 @@
 (() => {
+  // 后台修订正文后同样区分注册推广与普通资料链接。
+  for (const a of document.querySelectorAll('article[data-pagefind-body] .prose a[href]')) {
+    if (['goflybit.com', '99ba.net'].includes(a.hostname) &&
+        /[?&]code=[^&]+/.test(a.search + a.hash)) {
+      a.relList.add('sponsored','noopener','noreferrer');
+    }
+  }
   const toc = document.getElementById('yy-contents');
   const headings = document.querySelectorAll('article[data-pagefind-body] .prose h2');
   if (!toc || headings.length < 3) return;

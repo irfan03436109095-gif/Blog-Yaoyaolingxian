@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -143,7 +143,8 @@
 <p>不要仅凭“头部出现 gzip”就把文件交给解压程序。先回看命令和正文实际状态，再判断是否需要进一步处理。</p>
 <h2 id="heading-1">用一条明确的命令建立基线</h2>
 <p>下面是公开小页面的检查示例，不代表本站已测得该站采用某种压缩：</p>
-<pre><code class="language-powershell">curl.exe -q --compressed --connect-timeout 10 --max-time 20 --dump-header page-headers.txt --output page-body.html https://example.com/
+<pre><code class="language-powershell">curl.exe -q --compressed --connect-timeout 10 --max-time 20 --dump-header page-headers.txt --output page-body.html https://example.com/
+
 </code></pre>
 <p>确认当前目录没有需要保留的同名文件，再运行；如有，换新文件名。<code>page-headers.txt</code> 保存响应头，<code>page-body.html</code> 保存 curl 处理后的正文。命令没有认证信息，也没有跟随跳转。</p>
 <p>若目标返回跳转、错误页或非 HTML，先记录真实状态与类型，不把输出扩展名当作正文格式的保证。要核对代理路径时，另使用客户端正式给出的入口，保持其余选项相同。</p>

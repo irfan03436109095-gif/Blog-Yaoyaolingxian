@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -116,18 +116,27 @@
 <p>先用浏览器确认预期资源的位置及用途，再选择自己有权访问的公开 URL。涉及机场推荐的对照测试，优先采用内容固定、体积适中的资源。</p>
 <h2 id="heading-1">先看原响应，再决定是否跟随</h2>
 <p>Windows PowerShell 中将公开目标填入变量，先不自动跟随跳转：</p>
-<pre><code class="language-powershell">$testUrl = 'https://example.com/'
-curl.exe -q --silent --show-error --connect-timeout 10 --max-time 30 --dump-header initial-headers.txt --output initial-body.txt $testUrl
-$LASTEXITCODE
+<pre><code class="language-powershell">$testUrl = 'https://example.com/'
+
+curl.exe -q --silent --show-error --connect-timeout 10 --max-time 30 --dump-header initial-headers.txt --output initial-body.txt $testUrl
+
+$LASTEXITCODE
+
 </code></pre>
 <p>示例网址用于说明语法，不是测速文件。查看响应头中的状态和 Location，核对跳转域名是否符合预期。不要在这里粘贴含私有令牌的订阅地址。</p>
 <p>对确认可以跟随的无凭据公开目标，再运行：</p>
-<pre><code class="language-powershell">curl.exe -q --silent --show-error --location --max-redirs 5 --proto-redir '=https' --connect-timeout 10 --max-time 30 --output result-body.txt --write-out 'status=%{http_code}
-final=%{url_effective}
-redirects=%{num_redirects}
-type=%{content_type}
-' $testUrl
-$LASTEXITCODE
+<pre><code class="language-powershell">curl.exe -q --silent --show-error --location --max-redirs 5 --proto-redir '=https' --connect-timeout 10 --max-time 30 --output result-body.txt --write-out 'status=%{http_code}
+
+final=%{url_effective}
+
+redirects=%{num_redirects}
+
+type=%{content_type}
+
+' $testUrl
+
+$LASTEXITCODE
+
 </code></pre>
 <p>这里限制跟随次数和跳转协议，并保持 HTTPS 验证。curl 官方资料说明 --location 用于跟随跳转，url_effective 是最后取得资源的网址；不要用 --location-trusted 把凭据继续传到别处。</p>
 <h2 id="heading-2">四项一起验收</h2>

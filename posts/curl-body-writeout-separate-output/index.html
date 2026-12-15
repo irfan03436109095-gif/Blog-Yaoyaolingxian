@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -117,8 +117,10 @@
 <p>更清楚的分工是：正文交给 <code>--output</code>，响应头交给 <code>--dump-header</code>，统计留在终端。不要把进度、错误和正文都合并到一份“网页文件”后再判断内容是否完整。</p>
 <h2 id="powershell-">PowerShell 中的最小示例</h2>
 <p>先确认当前目录没有需要保留的同名文件；下面只是公开示例页面的命令，不是本站测速结果：</p>
-<pre><code class="language-powershell">curl.exe -q --silent --show-error --connect-timeout 10 --max-time 20 --dump-header curl-check-headers.txt --output curl-check-body.html --write-out 'http_code=%{http_code}\ntime_total=%{time_total}\n' https://example.com/
-$LASTEXITCODE
+<pre><code class="language-powershell">curl.exe -q --silent --show-error --connect-timeout 10 --max-time 20 --dump-header curl-check-headers.txt --output curl-check-body.html --write-out 'http_code=%{http_code}\ntime_total=%{time_total}\n' https://example.com/
+
+$LASTEXITCODE
+
 </code></pre>
 <p>这里没有在命令尾部再写 <code>&gt; curl-check-body.html</code>。响应正文由 curl 直接落盘，统计显示在终端；紧接着读取 <code>$LASTEXITCODE</code>，避免先运行其他外部程序改变它。</p>
 <p>单引号里的 <code>\n</code> 由 curl 格式处理，并非 PowerShell 的换行语法。此写法用于 PowerShell；不要不加检查地复制到批处理文件，Windows 不同命令环境对百分号的处理可能不同。</p>

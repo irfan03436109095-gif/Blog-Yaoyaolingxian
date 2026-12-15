@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -144,7 +144,8 @@
 <p>此外，不是所有自定义请求头都会得到同样的自动保护。若秘密放在自定义字段、请求体或 URL 中，应逐项核对，不能把 <code>-L</code> 当成通用脱敏功能。</p>
 <h2 id="heading-1">先做一条不携带秘密的观察请求</h2>
 <p>Windows 读者可以用下面的公开示例熟悉输出：</p>
-<pre><code class="language-powershell">curl.exe -q --silent --show-error --location --proto-redir '=https' --max-redirs 5 --max-time 20 --output NUL --write-out 'final=%{url_effective} redirects=%{num_redirects}\n' 'https://example.com/'
+<pre><code class="language-powershell">curl.exe -q --silent --show-error --location --proto-redir '=https' --max-redirs 5 --max-time 20 --output NUL --write-out 'final=%{url_effective} redirects=%{num_redirects}\n' 'https://example.com/'
+
 </code></pre>
 <p>这个地址只是公开示例，不承诺一定会发生跳转。<code>--proto-redir '=https'</code> 限制被跟随的协议，<code>--max-redirs</code> 限制次数；两者都不会确认某个新域名属于你的服务商。命令没有附加认证信息，不应直接替换成带订阅令牌的链接后把输出公开。</p>
 <p>若需比较机场路径，应另外按自己的客户端说明明确选择代理，并记录实际采用的入口；不能仅因为运行了 curl 就认定走了代理。</p>

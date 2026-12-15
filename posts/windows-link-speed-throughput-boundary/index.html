@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.1.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/atlas-2.0.2.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
@@ -61,7 +61,7 @@
 
 <script defer src="https://www.yaoyaolingxian.blog/assets/theme/interactions.js"></script>
 
-<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.1.js"></script>
+<script defer src="https://www.yaoyaolingxian.blog/assets/theme/directory-2.0.2.js"></script>
 
 <style id="xblog-article-images-half">main article .prose img{width:50%;max-width:50%;height:auto;display:block;margin-left:auto;margin-right:auto;}</style>
 
@@ -114,8 +114,10 @@
 <p><em>示意图：本地链路属性只是环境一项，下载表现需要独立验收。</em></p>
 <h2 id="heading">先确认看的到底是哪张网卡</h2>
 <p><a href="https://learn.microsoft.com/en-us/powershell/module/netadapter/get-netadapter?view=windowsserver2025-ps">微软 Get-NetAdapter 文档</a>说明，它读取网络适配器基本属性，默认返回可见适配器。可以先用下面的只读命令整理列表：</p>
-<pre><code class="language-powershell">Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed
-Get-NetAdapter -Physical | Select-Object Name, InterfaceDescription, Status, LinkSpeed
+<pre><code class="language-powershell">Get-NetAdapter | Select-Object Name, InterfaceDescription, Status, LinkSpeed
+
+Get-NetAdapter -Physical | Select-Object Name, InterfaceDescription, Status, LinkSpeed
+
 </code></pre>
 <p>第一轮帮助辨认列表，第二轮缩小到物理适配器。网卡名称以本机输出为准，不假定必叫 Wi-Fi 或 Ethernet。把时间、名称、描述、状态和 LinkSpeed 记下来即可，无需公开 MAC 地址。</p>
 <p>微软的<a href="https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/performance-history-scripting">性能历史示例</a>也将网卡 LinkSpeed 属性与观测到的带宽分别处理。这里借用的是属性含义，不要求个人电脑运行集群工具。</p>
