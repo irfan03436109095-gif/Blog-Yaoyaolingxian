@@ -2,11 +2,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域 · 遥遥领先性价比机场</title>
-<meta name="description" content="PowerShell 设置 HTTP_PROXY 后当前窗口能联网，新开的窗口却无效？检查 Process、User、Machine 三种环境变量范围及子进程继承，使用只读方式判断配置是否存在，再做可逆的小实验。区分系统代理、应用代理和环境变量，避免暴露凭据。">
+<meta name="description" content="在 PowerShell 设置 HTTP_PROXY 后，为什么当前命令有效，重开窗口就失效？分别查看 Process、User 和 Machine 三个范围的代理变量，理清子进程从哪里继承设置。在不同窗口启动同一个程序，读到的值可能不同。对照新旧会话的实际请求，测试后恢复原值，避免把环境差异误判为节点故障。">
 <meta name="keywords" content="PowerShell代理变量,HTTP_PROXY,环境变量作用域,机场排障,Windows代理">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/">
 <meta property="og:title" content="PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域">
-<meta property="og:description" content="PowerShell 设置 HTTP_PROXY 后当前窗口能联网，新开的窗口却无效？检查 Process、User、Machine 三种环境变量范围及子进程继承，使用只读方式判断配置是否存在，再做可逆的小实验。区分系统代理、应用代理和环境变量，避免暴露凭据。">
+<meta property="og:description" content="在 PowerShell 设置 HTTP_PROXY 后，为什么当前命令有效，重开窗口就失效？分别查看 Process、User 和 Machine 三个范围的代理变量，理清子进程从哪里继承设置。在不同窗口启动同一个程序，读到的值可能不同。对照新旧会话的实际请求，测试后恢复原值，避免把环境差异误判为节点故障。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/3e3c1b25-dec8-4c99-a623-582c39ee2472.webp"><meta property="og:image:alt" content="PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域">
-<meta name="twitter:description" content="PowerShell 设置 HTTP_PROXY 后当前窗口能联网，新开的窗口却无效？检查 Process、User、Machine 三种环境变量范围及子进程继承，使用只读方式判断配置是否存在，再做可逆的小实验。区分系统代理、应用代理和环境变量，避免暴露凭据。">
+<meta name="twitter:description" content="在 PowerShell 设置 HTTP_PROXY 后，为什么当前命令有效，重开窗口就失效？分别查看 Process、User 和 Machine 三个范围的代理变量，理清子进程从哪里继承设置。在不同窗口启动同一个程序，读到的值可能不同。对照新旧会话的实际请求，测试后恢复原值，避免把环境差异误判为节点故障。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/3e3c1b25-dec8-4c99-a623-582c39ee2472.webp">
 <meta name="author" content="加油"><meta property="article:published_time" content="2026-10-15T12:54:40&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:31&#43;08:00"><meta property="article:tag" content="PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域"><meta property="article:tag" content="PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域">
 
@@ -37,7 +37,7 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/#article","url":"https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/",
-"headline":"PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域","description":"PowerShell 设置 HTTP_PROXY 后当前窗口能联网，新开的窗口却无效？检查 Process、User、Machine 三种环境变量范围及子进程继承，使用只读方式判断配置是否存在，再做可逆的小实验。区分系统代理、应用代理和环境变量，避免暴露凭据。","inLanguage":"zh-CN",
+"headline":"PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域","description":"在 PowerShell 设置 HTTP_PROXY 后，为什么当前命令有效，重开窗口就失效？分别查看 Process、User 和 Machine 三个范围的代理变量，理清子进程从哪里继承设置。在不同窗口启动同一个程序，读到的值可能不同。对照新旧会话的实际请求，测试后恢复原值，避免把环境差异误判为节点故障。","inLanguage":"zh-CN",
 "datePublished":"2026-10-15T12:54:40+08:00","dateModified":"2026-12-05T20:00:31+08:00",
 "author":{"@type":"Person","name":"加油","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">

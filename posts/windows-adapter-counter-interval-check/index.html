@@ -2,11 +2,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对 · 遥遥领先性价比机场</title>
-<meta name="description" content="Windows 的网卡累计字节数能说明刚才的下载速度吗？用 Get-NetAdapterStatistics 选择正确网卡，在同一时间窗口记录任务前后差值，再区分累计字节、平均速率与服务商套餐扣量。附只读核对步骤及可复查记录。">
+<meta name="description" content="Windows 网卡统计里有几百 GB，怎样算出刚才下载时增加了多少？用 Get-NetAdapterStatistics 在任务开始和结束时读取同一网卡的计数，计算这段时间的字节差。再对照应用完成情况，分清网卡收发量、传输速率与套餐扣量。如果同一时段还有别的程序联网，不能把全部新增字节都归给这次下载。">
 <meta name="keywords" content="机场推荐,Get-NetAdapterStatistics,网卡统计差值,网络性能排查">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/windows-adapter-counter-interval-check/">
 <meta property="og:title" content="网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对">
-<meta property="og:description" content="Windows 的网卡累计字节数能说明刚才的下载速度吗？用 Get-NetAdapterStatistics 选择正确网卡，在同一时间窗口记录任务前后差值，再区分累计字节、平均速率与服务商套餐扣量。附只读核对步骤及可复查记录。">
+<meta property="og:description" content="Windows 网卡统计里有几百 GB，怎样算出刚才下载时增加了多少？用 Get-NetAdapterStatistics 在任务开始和结束时读取同一网卡的计数，计算这段时间的字节差。再对照应用完成情况，分清网卡收发量、传输速率与套餐扣量。如果同一时段还有别的程序联网，不能把全部新增字节都归给这次下载。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/windows-adapter-counter-interval-check/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/25743ad8-2b78-49b4-ab51-36e522413000.png"><meta property="og:image:alt" content="网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对">
-<meta name="twitter:description" content="Windows 的网卡累计字节数能说明刚才的下载速度吗？用 Get-NetAdapterStatistics 选择正确网卡，在同一时间窗口记录任务前后差值，再区分累计字节、平均速率与服务商套餐扣量。附只读核对步骤及可复查记录。">
+<meta name="twitter:description" content="Windows 网卡统计里有几百 GB，怎样算出刚才下载时增加了多少？用 Get-NetAdapterStatistics 在任务开始和结束时读取同一网卡的计数，计算这段时间的字节差。再对照应用完成情况，分清网卡收发量、传输速率与套餐扣量。如果同一时段还有别的程序联网，不能把全部新增字节都归给这次下载。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/25743ad8-2b78-49b4-ab51-36e522413000.png">
 <meta name="author" content="加油"><meta property="article:published_time" content="2026-10-13T14:19:51&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:00&#43;08:00"><meta property="article:tag" content="网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对"><meta property="article:tag" content="网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对"><meta property="article:tag" content="网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对">
 
@@ -37,7 +37,7 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/windows-adapter-counter-interval-check/#article","url":"https://www.yaoyaolingxian.blog/posts/windows-adapter-counter-interval-check/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/windows-adapter-counter-interval-check/",
-"headline":"网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对","description":"Windows 的网卡累计字节数能说明刚才的下载速度吗？用 Get-NetAdapterStatistics 选择正确网卡，在同一时间窗口记录任务前后差值，再区分累计字节、平均速率与服务商套餐扣量。附只读核对步骤及可复查记录。","inLanguage":"zh-CN",
+"headline":"网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对","description":"Windows 网卡统计里有几百 GB，怎样算出刚才下载时增加了多少？用 Get-NetAdapterStatistics 在任务开始和结束时读取同一网卡的计数，计算这段时间的字节差。再对照应用完成情况，分清网卡收发量、传输速率与套餐扣量。如果同一时段还有别的程序联网，不能把全部新增字节都归给这次下载。","inLanguage":"zh-CN",
 "datePublished":"2026-10-13T14:19:51+08:00","dateModified":"2026-12-05T20:00:00+08:00",
 "author":{"@type":"Person","name":"加油","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">

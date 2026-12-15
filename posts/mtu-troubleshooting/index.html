@@ -2,11 +2,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断 · 遥遥领先性价比机场</title>
-<meta name="description" content="网页能打开但上传大文件反复卡住，路径 MTU 可能是原因之一。先排除服务端限制、超时和客户端异常，再用相同任务建立可恢复的对照，理解报文大小、隧道封装及路径发现的边界。附记录方法，不照抄万能 MTU 数值。">
+<meta name="description" content="小网页能打开，大文件一上传就卡住，怎样判断是否与 MTU 有关？先排除服务端大小限制、超时和本地网络问题，再对照不同大小的请求。了解路径 MTU 与隧道封装的关系，调整前记录原值，测试后核对效果，避免照搬其他网络的参数。固定文件和上传目标，每次只换一个网络条件，记下卡住的位置。若调整无效，恢复原设置。">
 <meta name="keywords" content="MTU,网络性能,故障排查">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/">
 <meta property="og:title" content="网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断">
-<meta property="og:description" content="网页能打开但上传大文件反复卡住，路径 MTU 可能是原因之一。先排除服务端限制、超时和客户端异常，再用相同任务建立可恢复的对照，理解报文大小、隧道封装及路径发现的边界。附记录方法，不照抄万能 MTU 数值。">
+<meta property="og:description" content="小网页能打开，大文件一上传就卡住，怎样判断是否与 MTU 有关？先排除服务端大小限制、超时和本地网络问题，再对照不同大小的请求。了解路径 MTU 与隧道封装的关系，调整前记录原值，测试后核对效果，避免照搬其他网络的参数。固定文件和上传目标，每次只换一个网络条件，记下卡住的位置。若调整无效，恢复原设置。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断">
-<meta name="twitter:description" content="网页能打开但上传大文件反复卡住，路径 MTU 可能是原因之一。先排除服务端限制、超时和客户端异常，再用相同任务建立可恢复的对照，理解报文大小、隧道封装及路径发现的边界。附记录方法，不照抄万能 MTU 数值。">
+<meta name="twitter:description" content="小网页能打开，大文件一上传就卡住，怎样判断是否与 MTU 有关？先排除服务端大小限制、超时和本地网络问题，再对照不同大小的请求。了解路径 MTU 与隧道封装的关系，调整前记录原值，测试后核对效果，避免照搬其他网络的参数。固定文件和上传目标，每次只换一个网络条件，记下卡住的位置。若调整无效，恢复原设置。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
 <meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-20T00:44:39&#43;08:00"><meta property="article:modified_time" content="2026-12-05T20:00:03&#43;08:00"><meta property="article:tag" content="网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断"><meta property="article:tag" content="网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断"><meta property="article:tag" content="网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断">
 
@@ -37,7 +37,7 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/#article","url":"https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/mtu-troubleshooting/",
-"headline":"网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断","description":"网页能打开但上传大文件反复卡住，路径 MTU 可能是原因之一。先排除服务端限制、超时和客户端异常，再用相同任务建立可恢复的对照，理解报文大小、隧道封装及路径发现的边界。附记录方法，不照抄万能 MTU 数值。","inLanguage":"zh-CN",
+"headline":"网页能打开但上传卡住？代理网络中的 MTU 问题怎么判断","description":"小网页能打开，大文件一上传就卡住，怎样判断是否与 MTU 有关？先排除服务端大小限制、超时和本地网络问题，再对照不同大小的请求。了解路径 MTU 与隧道封装的关系，调整前记录原值，测试后核对效果，避免照搬其他网络的参数。固定文件和上传目标，每次只换一个网络条件，记下卡住的位置。若调整无效，恢复原设置。","inLanguage":"zh-CN",
 "datePublished":"2026-09-20T00:44:39+08:00","dateModified":"2026-12-05T20:00:03+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
@@ -49,7 +49,7 @@
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/style.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/advertisements.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/search.css"><script defer src="https://www.yaoyaolingxian.blog/assets/theme/search.js"></script>
-<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.0.css">
+<link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/skin-1.1.5.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/home-ad-rows-1.1.6.css"><link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/guide-1.2.1.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/viewer.css">
 <link rel="stylesheet" href="https://www.yaoyaolingxian.blog/assets/theme/reader.css">
 <link rel="icon" href="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">

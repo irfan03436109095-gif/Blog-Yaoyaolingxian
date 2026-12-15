@@ -50,3 +50,13 @@
   .yaoyao-site .yy-budget { margin-top:22px }
   .yaoyao-site .yy-related { display:grid; gap:3px }
 }
+@media(min-width:981px) {
+  .yaoyao-site .home-wide-content:not(:has(.home-rail)) { margin-inline:auto; width:calc(100% - 72px); max-width:1200px }
+  .yaoyao-site .home-wide-content .home-introduction:not(:has(.home-rail)) { margin-left:0; grid-template-columns:minmax(0,1fr) }
+  .yaoyao-site .home-introduction:not(:has(.home-rail)) .content-column { grid-column:1 }
+  .yy-home-ad-copy:has(> p ~ p) { grid-template-columns:minmax(0,1fr) 162px }
+}
+@media(max-width:400px) {
+  .yaoyao-site .hero-actions { gap:5px 10px }
+  .yaoyao-site .hero-action { gap:6px; padding-inline:9px }
+}
