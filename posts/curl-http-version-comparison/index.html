@@ -1,20 +1,20 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>同一节点网页偶发断开？用 HTTP/1.1 与 HTTP/2 做协议对照 · 遥遥领先性价比机场</title>
-<meta name="description" content="机场网页偶发断开怎样排查？使用 curl 比较 HTTP/1.1 和 HTTP/2，核对构建支持、实际协议和重复请求结果。">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 如何指定 HTTP/1.1 或 HTTP/2？查看实际协商版本 · 遥遥领先</title>
+<meta name="description" content="用 curl --http1.1 和 --http2 请求同一网址，如何确认实际用了哪个版本？先检查 curl 是否支持 HTTP/2，再记录 http_version、状态码和断开次数，判断偶发失败是否只出现在某个版本。">
 <meta name="keywords" content="机场推荐,HTTP/2,HTTP/1.1,curl,协议排障">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/">
-<meta property="og:title" content="同一节点网页偶发断开？用 HTTP/1.1 与 HTTP/2 做协议对照">
-<meta property="og:description" content="机场网页偶发断开怎样排查？使用 curl 比较 HTTP/1.1 和 HTTP/2，核对构建支持、实际协议和重复请求结果。">
+<meta property="og:title" content="curl 如何指定 HTTP/1.1 或 HTTP/2？查看实际协商版本">
+<meta property="og:description" content="用 curl --http1.1 和 --http2 请求同一网址，如何确认实际用了哪个版本？先检查 curl 是否支持 HTTP/2，再记录 http_version、状态码和断开次数，判断偶发失败是否只出现在某个版本。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="同一节点网页偶发断开？用 HTTP/1.1 与 HTTP/2 做协议对照">
-<meta name="twitter:description" content="机场网页偶发断开怎样排查？使用 curl 比较 HTTP/1.1 和 HTTP/2，核对构建支持、实际协议和重复请求结果。">
+<meta name="twitter:title" content="curl 如何指定 HTTP/1.1 或 HTTP/2？查看实际协商版本">
+<meta name="twitter:description" content="用 curl --http1.1 和 --http2 请求同一网址，如何确认实际用了哪个版本？先检查 curl 是否支持 HTTP/2，再记录 http_version、状态码和断开次数，判断偶发失败是否只出现在某个版本。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
 <meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-10-03T09:21:59&#43;08:00"><meta property="article:modified_time" content="2026-10-03T09:22:04&#43;08:00"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="代理协议"><meta property="article:tag" content="故障排查案例">
 
@@ -37,12 +37,12 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/#article","url":"https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/",
-"headline":"同一节点网页偶发断开？用 HTTP/1.1 与 HTTP/2 做协议对照","description":"机场网页偶发断开怎样排查？使用 curl 比较 HTTP/1.1 和 HTTP/2，核对构建支持、实际协议和重复请求结果。","inLanguage":"zh-CN",
+"headline":"curl 如何指定 HTTP/1.1 或 HTTP/2？查看实际协商版本","description":"用 curl --http1.1 和 --http2 请求同一网址，如何确认实际用了哪个版本？先检查 curl 是否支持 HTTP/2，再记录 http_version、状态码和断开次数，判断偶发失败是否只出现在某个版本。","inLanguage":"zh-CN",
 "datePublished":"2026-10-03T09:21:59+08:00","dateModified":"2026-10-03T09:22:04+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
 
-},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"同一节点网页偶发断开？用 HTTP/1.1 与 HTTP/2 做协议对照","item":"https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/"}]}]}</script>
+},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"curl 如何指定 HTTP/1.1 或 HTTP/2？查看实际协商版本","item":"https://www.yaoyaolingxian.blog/posts/curl-http-version-comparison/"}]}]}</script>
 
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
@@ -94,10 +94,14 @@
 <article data-pagefind-body>
 <header class="article-header">
 <div class="eyebrow" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/#plan-cost">套餐费用试算</a>　/　<a href="https://www.yaoyaolingxian.blog/#read-guides">使用指南</a></div>
-<h1 data-pagefind-meta="title">同一节点网页偶发断开？用 HTTP/1.1 与 HTTP/2 做协议对照</h1>
+<h1 data-pagefind-meta="title">curl 如何指定 HTTP/1.1 或 HTTP/2？查看实际协商版本</h1>
 <div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot" rel="author">王牌飞行员</a><time datetime="2026-10-03T09:21:59&#43;08:00">发布于 2026-10-03</time><span><span id="page-views">—</span> 次阅读</span></div>
 <div class="chips" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a></div>
 </header>
+
+<div class="yy-insight"><strong>先看结论</strong>　对同一个 HTTPS 网址，分别使用 --http1.1 和 --http2。在每次请求中加入 -w '%{http_version}'，对照实际协商版本。即使指定了 --http2，服务器也可能只支持 HTTP/1.1。</div>
+
+
 
 
 
@@ -157,7 +161,7 @@ $LASTEXITCODE
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/curl-final-url-redirect-check/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/pac-direct-proxy-debug/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail" data-nosnippet><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>

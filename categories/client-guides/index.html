@@ -1,20 +1,20 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>客户端教程 · 遥遥领先性价比机场</title>
-<meta name="description" content="电脑和手机上的机场订阅怎么用？客户端教程按设备与使用步骤整理 Clash Verge Rev、v2rayN、Mihomo 和 sing-box 的相关说明。第一次使用可从订阅格式、配置启用、节点选择和连接验证读起。已经导入却无法访问时，按实际报错检查版本兼容、代理端口与 DNS，再用同一应用复查设置是否生效。">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>机场客户端教程｜Clash Verge Rev、v2rayN 订阅导入与排错</title>
+<meta name="description" content="拿到订阅链接后，电脑和手机分别怎么用？按设备查看 Clash Verge Rev、v2rayN、v2rayNG 和 iPhone 的导入图解与教程。已经导入却连不上，可按订阅更新失败、配置报错和 DNS 解析异常查找原因，再核对连接是否生效。">
 <meta name="keywords" content="v2rayN教程,Clash教程,客户端教程">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/categories/client-guides/">
-<meta property="og:title" content="客户端教程">
-<meta property="og:description" content="电脑和手机上的机场订阅怎么用？客户端教程按设备与使用步骤整理 Clash Verge Rev、v2rayN、Mihomo 和 sing-box 的相关说明。第一次使用可从订阅格式、配置启用、节点选择和连接验证读起。已经导入却无法访问时，按实际报错检查版本兼容、代理端口与 DNS，再用同一应用复查设置是否生效。">
+<meta property="og:title" content="机场客户端教程｜Clash Verge Rev、v2rayN 订阅导入与排错">
+<meta property="og:description" content="拿到订阅链接后，电脑和手机分别怎么用？按设备查看 Clash Verge Rev、v2rayN、v2rayNG 和 iPhone 的导入图解与教程。已经导入却连不上，可按订阅更新失败、配置报错和 DNS 解析异常查找原因，再核对连接是否生效。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/categories/client-guides/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="遥遥领先性价比机场">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="客户端教程">
-<meta name="twitter:description" content="电脑和手机上的机场订阅怎么用？客户端教程按设备与使用步骤整理 Clash Verge Rev、v2rayN、Mihomo 和 sing-box 的相关说明。第一次使用可从订阅格式、配置启用、节点选择和连接验证读起。已经导入却无法访问时，按实际报错检查版本兼容、代理端口与 DNS，再用同一应用复查设置是否生效。">
+<meta name="twitter:title" content="机场客户端教程｜Clash Verge Rev、v2rayN 订阅导入与排错">
+<meta name="twitter:description" content="拿到订阅链接后，电脑和手机分别怎么用？按设备查看 Clash Verge Rev、v2rayN、v2rayNG 和 iPhone 的导入图解与教程。已经导入却连不上，可按订阅更新失败、配置报错和 DNS 解析异常查找原因，再核对连接是否生效。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.yaoyaolingxian.blog/categories/client-guides/#collection","@type":"CollectionPage","description":"遥遥领先的客户端教程栏目：根据操作系统和客户端内核核对订阅格式，学习 Clash Verge Rev、v2rayN、sing-box 的配置启用、节点选择和真实连接验收。按具体报错排查版本兼容、DNS、代理接管等问题，并保留备份以便恢复。","inLanguage":"zh-CN","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","name":"Mihomo 开了两个本机端口，怎样确认应用走的是哪个监听入口？","position":1,"url":"https://www.yaoyaolingxian.blog/posts/mihomo-local-listener-in-name-rule-check/"},{"@type":"ListItem","name":"Mihomo 两份机场订阅的节点同名？给每个代理集合加来源前缀","position":2,"url":"https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/"},{"@type":"ListItem","name":"Python Requests 手动准备请求后走错代理？先核对环境设置怎样合并","position":3,"url":"https://www.yaoyaolingxian.blog/posts/python-requests-prepared-environment-proxy-check/"},{"@type":"ListItem","name":"Mihomo 两份机场订阅用同一个 path？先分清各自的本地副本","position":4,"url":"https://www.yaoyaolingxian.blog/posts/mihomo-provider-local-cache-path-check/"},{"@type":"ListItem","name":"偶尔用机场怎么买、怎么连？从小额试用到电脑和手机首次连接","position":5,"url":"https://www.yaoyaolingxian.blog/posts/low-frequency-airport-subscription-first-connection-guide/"},{"@type":"ListItem","name":"PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域","position":6,"url":"https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/"},{"@type":"ListItem","name":"网卡 LinkSpeed 很高，为什么下载仍慢？先分清本地链路与端到端吞吐","position":7,"url":"https://www.yaoyaolingxian.blog/posts/windows-link-speed-throughput-boundary/"},{"@type":"ListItem","name":"curl 测速信息混进网页正文？把文件与统计输出分开保存","position":8,"url":"https://www.yaoyaolingxian.blog/posts/curl-body-writeout-separate-output/"},{"@type":"ListItem","name":"小白怎么用机场？套餐订阅和电脑手机操作图文教程","position":9,"url":"https://www.yaoyaolingxian.blog/posts/airport-subscription-beginner-illustrated-2026/"},{"@type":"ListItem","name":"GPT-6.1 Sol 怎么选怎么用？从代理接入到 Plus、Pro 的性价比指南","position":10,"url":"https://www.yaoyaolingxian.blog/posts/gpt-61-sol-value-models-plans/"}]},"name":"客户端教程","url":"https://www.yaoyaolingxian.blog/categories/client-guides/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/","name":"遥遥领先性价比机场","position":1},{"@type":"ListItem","item":"https://www.yaoyaolingxian.blog/categories/client-guides/","name":"客户端教程","position":2}]}]}</script>
@@ -65,7 +65,22 @@
 <nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://www.yaoyaolingxian.blog/">遥遥领先性价比机场</a></li><li><span aria-current="page">客户端教程</span></li></ol></nav>
 
 
-<header class="archive-header"><h1>客户端教程</h1><p>遥遥领先的客户端教程栏目：根据操作系统和客户端内核核对订阅格式，学习 Clash Verge Rev、v2rayN、sing-box 的配置启用、节点选择和真实连接验收。按具体报错排查版本兼容、DNS、代理接管等问题，并保留备份以便恢复。</p>
+<header class="archive-header"><h1>机场客户端教程与订阅排错</h1>
+<p>第一次导入订阅，先选设备和客户端。已有节点却连不上，按报错或 DNS 查询结果查找对应教程。</p>
+<div class="yy-guides" aria-label="按使用场景选择教程">
+<section><h3><i aria-hidden="true">01</i>导入订阅</h3>
+<a href="https://www.yaoyaolingxian.blog/posts/airport-subscription-beginner-illustrated-2026/">电脑、安卓与 iPhone 图解</a>
+<a href="https://www.yaoyaolingxian.blog/posts/clash-verge-rev-guide/">Clash Verge Rev 配置与选节点</a>
+<a href="https://www.yaoyaolingxian.blog/posts/v2rayn-subscription-guide/">v2rayN 导入和更新订阅</a></section>
+<section><h3><i aria-hidden="true">02</i>更新与连接</h3>
+<a href="https://www.yaoyaolingxian.blog/posts/subscription-update-errors/">更新失败，出现 401、403 或 429</a>
+<a href="https://www.yaoyaolingxian.blog/posts/sing-box-config-compatibility/">sing-box 版本与配置报错</a>
+<a href="https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/">浏览器能用，curl 却直连</a></section>
+<section><h3><i aria-hidden="true">03</i>Mihomo 排查</h3>
+<a href="https://www.yaoyaolingxian.blog/posts/mihomo-dns-config-system-hosts-check/">改了 hosts 仍解析到旧地址</a>
+<a href="https://www.yaoyaolingxian.blog/posts/mihomo-no-resolve-ip-rule-check/">IP 规则何时触发 DNS 查询</a>
+<a href="https://www.yaoyaolingxian.blog/posts/mihomo-provider-node-name-prefix/">两份订阅的节点重名</a></section>
+</div>
 <nav class="yy-paths" aria-label="浏览其他内容">
 <a href="https://www.yaoyaolingxian.blog/">浏览首页</a>
 <a href="https://www.yaoyaolingxian.blog/categories/buying-guides/">机场选购指南</a>
@@ -154,7 +169,7 @@
 
 
 <img src="https://www.yaoyaolingxian.blog/assets/media/3e3c1b25-dec8-4c99-a623-582c39ee2472.webp" width="1200" height="800" alt="PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域" loading="lazy" decoding="async"></figure>
-<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/">PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域</a></h2><p class="card-summary">区分当前 PowerShell 会话、用户和系统范围，避免把新窗口的代理差异误判为机场节点故障。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-15T12:54:40&#43;08:00">2026-10-15</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/" aria-label="阅读PowerShell 改了代理变量，重开窗口为何失效？弄清进程与用户作用域">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
+<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/">PowerShell 的 HTTP_PROXY 重开窗口就失效？检查环境变量作用域</a></h2><p class="card-summary">区分当前 PowerShell 会话、用户和系统范围，避免把新窗口的代理差异误判为机场节点故障。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-15T12:54:40&#43;08:00">2026-10-15</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/powershell-proxy-env-scope-check/" aria-label="阅读PowerShell 的 HTTP_PROXY 重开窗口就失效？检查环境变量作用域">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
 
 
 
@@ -167,7 +182,7 @@
 
 
 <img src="https://www.yaoyaolingxian.blog/assets/theme/images/thumb-8b1f5f3f-2c14-4b52-98f7-0a97fa202af1.webp" srcset="https://www.yaoyaolingxian.blog/assets/theme/images/thumb-8b1f5f3f-2c14-4b52-98f7-0a97fa202af1.webp 640w, https://www.yaoyaolingxian.blog/assets/media/0864b0f6-f882-4766-b800-9c547a1f66a9.webp 1200w" sizes="(max-width: 760px) calc(100vw - 72px), 184px" width="1200" height="800" alt="网卡 LinkSpeed 很高，为什么下载仍慢？先分清本地链路与端到端吞吐" loading="lazy" decoding="async"></figure>
-<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/windows-link-speed-throughput-boundary/">网卡 LinkSpeed 很高，为什么下载仍慢？先分清本地链路与端到端吞吐</a></h2><p class="card-summary">用 Get-NetAdapter 记录当前网卡和链路属性，再把下载任务另行验收，避免把本地 LinkSpeed 误写成机场速度保证。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-10T09:22:44&#43;08:00">2026-10-10</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/windows-link-speed-throughput-boundary/" aria-label="阅读网卡 LinkSpeed 很高，为什么下载仍慢？先分清本地链路与端到端吞吐">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
+<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/windows-link-speed-throughput-boundary/">Windows 网卡 LinkSpeed 显示 1 Gbps，下载为什么还慢？</a></h2><p class="card-summary">用 Get-NetAdapter 记录当前网卡和链路属性，再把下载任务另行验收，避免把本地 LinkSpeed 误写成机场速度保证。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-10T09:22:44&#43;08:00">2026-10-10</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/windows-link-speed-throughput-boundary/" aria-label="阅读Windows 网卡 LinkSpeed 显示 1 Gbps，下载为什么还慢？">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
 
 
 
@@ -193,7 +208,7 @@
 
 
 <img src="https://www.yaoyaolingxian.blog/assets/theme/images/thumb-e8bba58e-fb03-4597-a3f9-f0808f8daef2.webp" srcset="https://www.yaoyaolingxian.blog/assets/theme/images/thumb-e8bba58e-fb03-4597-a3f9-f0808f8daef2.webp 640w, https://www.yaoyaolingxian.blog/assets/media/c95d0539-aa7d-487d-bb9d-2449965e1ef2.webp 1200w" sizes="(max-width: 760px) calc(100vw - 72px), 184px" width="1200" height="675" alt="小白怎么用机场？套餐订阅和电脑手机操作图文教程" loading="lazy" decoding="async"></figure>
-<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/airport-subscription-beginner-illustrated-2026/">小白怎么用机场？套餐订阅和电脑手机操作图文教程</a></h2><p class="card-summary">从注册购买、复制订阅到导入节点和开启连接，按 Windows、Mac、安卓与 iPhone 分别讲解。配有五张原创操作图、官方客户端下载入口和四项连接排查表。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-04T14:35:42&#43;08:00">2026-10-04</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/airport-subscription-beginner-illustrated-2026/" aria-label="阅读小白怎么用机场？套餐订阅和电脑手机操作图文教程">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
+<div class="card-content"><div class="card-topic"><a href="https://www.yaoyaolingxian.blog/categories/client-guides/">客户端教程</a></div><h2><a href="https://www.yaoyaolingxian.blog/posts/airport-subscription-beginner-illustrated-2026/">机场订阅怎么导入？电脑、安卓和 iPhone 新手图解</a></h2><p class="card-summary">从注册购买、复制订阅到导入节点和开启连接，按 Windows、Mac、安卓与 iPhone 分别讲解。配有五张原创操作图、官方客户端下载入口和四项连接排查表。</p><div class="card-footer"><span><a rel="author" href="https://www.yaoyaolingxian.blog/posts/about-site/#author-jiayou">加油</a><time datetime="2026-10-04T14:35:42&#43;08:00">2026-10-04</time></span><a class="read-more" href="https://www.yaoyaolingxian.blog/posts/airport-subscription-beginner-illustrated-2026/" aria-label="阅读机场订阅怎么导入？电脑、安卓和 iPhone 新手图解">阅读全文 <span aria-hidden="true">↗</span></a></div></div></article><article class="article-card network-card has-cover"><figure class="article-cover">
 
 
 

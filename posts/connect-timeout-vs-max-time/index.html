@@ -1,20 +1,20 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 的连接超时和总超时怎么设？别把两种等待混在一起 · 遥遥领先性价比机场</title>
-<meta name="description" content="curl 下载到一半就超时，调大连接时限有用吗？--connect-timeout 限制建连阶段，包括 HTTPS 所需的握手，--max-time 则限制整次传输。用同一网址做三组对照，分清时间花在建立连接、等首字节还是下载正文。若首字节返回很快，只有大文件中途停止，优先查总时限、文件大小与实际吞吐量。">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 超时设置：--connect-timeout 和 --max-time 有什么区别？ · 遥遥领先</title>
+<meta name="description" content="curl 的 --connect-timeout 和 --max-time 都以秒为单位。前者限制建立连接的时间，后者限制整次传输，包含建连时间。两个值会相加吗？对照同一网址的三组请求，判断超时发生在连接、等首字节还是下载中途。">
 <meta name="keywords" content="curl超时,connect-timeout,max-time,机场节点,网络排障">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/">
-<meta property="og:title" content="curl 的连接超时和总超时怎么设？别把两种等待混在一起">
-<meta property="og:description" content="curl 下载到一半就超时，调大连接时限有用吗？--connect-timeout 限制建连阶段，包括 HTTPS 所需的握手，--max-time 则限制整次传输。用同一网址做三组对照，分清时间花在建立连接、等首字节还是下载正文。若首字节返回很快，只有大文件中途停止，优先查总时限、文件大小与实际吞吐量。">
+<meta property="og:title" content="curl 超时设置：--connect-timeout 和 --max-time 有什么区别？">
+<meta property="og:description" content="curl 的 --connect-timeout 和 --max-time 都以秒为单位。前者限制建立连接的时间，后者限制整次传输，包含建连时间。两个值会相加吗？对照同一网址的三组请求，判断超时发生在连接、等首字节还是下载中途。">
 <meta property="og:url" content="https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="遥遥领先性价比机场">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"><meta property="og:image:alt" content="遥遥领先性价比机场">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="curl 的连接超时和总超时怎么设？别把两种等待混在一起">
-<meta name="twitter:description" content="curl 下载到一半就超时，调大连接时限有用吗？--connect-timeout 限制建连阶段，包括 HTTPS 所需的握手，--max-time 则限制整次传输。用同一网址做三组对照，分清时间花在建立连接、等首字节还是下载正文。若首字节返回很快，只有大文件中途停止，优先查总时限、文件大小与实际吞吐量。">
+<meta name="twitter:title" content="curl 超时设置：--connect-timeout 和 --max-time 有什么区别？">
+<meta name="twitter:description" content="curl 的 --connect-timeout 和 --max-time 都以秒为单位。前者限制建立连接的时间，后者限制整次传输，包含建连时间。两个值会相加吗？对照同一网址的三组请求，判断超时发生在连接、等首字节还是下载中途。">
 <meta name="twitter:image" content="https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp">
 <meta name="author" content="王牌飞行员"><meta property="article:published_time" content="2026-09-30T09:08:34&#43;08:00"><meta property="article:modified_time" content="2026-09-30T09:09:13&#43;08:00"><meta property="article:tag" content="线路测试"><meta property="article:tag" content="故障排查案例">
 
@@ -37,12 +37,12 @@
 <script type="application/ld+json">{
 "@context":"https://schema.org","@graph":[{
 "@type":"BlogPosting","@id":"https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/#article","url":"https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/","mainEntityOfPage":"https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/",
-"headline":"curl 的连接超时和总超时怎么设？别把两种等待混在一起","description":"curl 下载到一半就超时，调大连接时限有用吗？--connect-timeout 限制建连阶段，包括 HTTPS 所需的握手，--max-time 则限制整次传输。用同一网址做三组对照，分清时间花在建立连接、等首字节还是下载正文。若首字节返回很快，只有大文件中途停止，优先查总时限、文件大小与实际吞吐量。","inLanguage":"zh-CN",
+"headline":"curl 超时设置：--connect-timeout 和 --max-time 有什么区别？","description":"curl 的 --connect-timeout 和 --max-time 都以秒为单位。前者限制建立连接的时间，后者限制整次传输，包含建连时间。两个值会相加吗？对照同一网址的三组请求，判断超时发生在连接、等首字节还是下载中途。","inLanguage":"zh-CN",
 "datePublished":"2026-09-30T09:08:34+08:00","dateModified":"2026-09-30T09:09:13+08:00",
 "author":{"@type":"Person","name":"王牌飞行员","url":"https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot"},
 "publisher":{"@type":"Organization","name":"遥遥领先性价比机场","url":"https://www.yaoyaolingxian.blog/","logo":{"@type":"ImageObject","url":"https://www.yaoyaolingxian.blog/assets/media/d5b2829f-bc45-489e-896a-d04b27ec97c1.webp"}}
 
-},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"curl 的连接超时和总超时怎么设？别把两种等待混在一起","item":"https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/"}]}]}</script>
+},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"遥遥领先性价比机场","item":"https://www.yaoyaolingxian.blog/"},{"@type":"ListItem","position":2,"name":"curl 超时设置：--connect-timeout 和 --max-time 有什么区别？","item":"https://www.yaoyaolingxian.blog/posts/connect-timeout-vs-max-time/"}]}]}</script>
 
 
 <script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.add('yy-early');window.addEventListener('load',()=>root.classList.remove('yy-early'),{once:true});root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
@@ -94,10 +94,14 @@
 <article data-pagefind-body>
 <header class="article-header">
 <div class="eyebrow" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/#plan-cost">套餐费用试算</a>　/　<a href="https://www.yaoyaolingxian.blog/#read-guides">使用指南</a></div>
-<h1 data-pagefind-meta="title">curl 的连接超时和总超时怎么设？别把两种等待混在一起</h1>
+<h1 data-pagefind-meta="title">curl 超时设置：--connect-timeout 和 --max-time 有什么区别？</h1>
 <div class="metadata" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/about-site/#author-pilot" rel="author">王牌飞行员</a><time datetime="2026-09-30T09:08:34&#43;08:00">发布于 2026-09-30</time><span><span id="page-views">—</span> 次阅读</span></div>
 <div class="chips" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/categories/troubleshooting/">故障排查</a></div>
 </header>
+<div class="yy-insight"><strong>先看结论</strong>　例如，设置 --connect-timeout 5 --max-time 15，建连最多用 5 秒，整次传输最多用 15 秒。如果建连已用 4 秒，单次请求还剩约 11 秒。</div>
+
+
+
 
 
 
@@ -151,7 +155,7 @@
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/gpt-61-sol-value-models-plans/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/no-proxy-bypass-check/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail" data-nosnippet><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>

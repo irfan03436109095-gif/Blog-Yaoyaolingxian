@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对 · 遥遥领先性价比机场</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>网卡统计里的字节很多，代表刚才机场跑得快吗？用前后差值核对 · 遥遥领先</title>
 <meta name="description" content="Windows 网卡统计里有几百 GB，怎样算出刚才下载时增加了多少？用 Get-NetAdapterStatistics 在任务开始和结束时读取同一网卡的计数，计算这段时间的字节差。再对照应用完成情况，分清网卡收发量、传输速率与套餐扣量。如果同一时段还有别的程序联网，不能把全部新增字节都归给这次下载。">
 <meta name="keywords" content="机场推荐,Get-NetAdapterStatistics,网卡统计差值,网络性能排查">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/windows-adapter-counter-interval-check/">
@@ -104,6 +104,10 @@
 
 
 
+
+
+
+
 <details id="yy-contents" hidden data-pagefind-ignore><summary>本文目录</summary><nav aria-label="文章章节"></nav></details>
 
 <div class="prose">
@@ -187,7 +191,7 @@ $after | Select-Object Name, ReceivedBytes, SentBytes
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/windows-tun-default-route-check/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/airport-risk-flashfox-feedback-refund-20261012/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail" data-nosnippet><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>

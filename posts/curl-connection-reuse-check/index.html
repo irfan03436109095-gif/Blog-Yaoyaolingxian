@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 连续两次请求变快，是机场节点加速吗？先核对连接复用 · 遥遥领先性价比机场</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 连续两次请求变快，是机场节点加速吗？先核对连接复用 · 遥遥领先</title>
 <meta name="description" content="同一条 curl 命令里，第二次请求快了很多，可能只是沿用了第一次的连接。查看每次传输的 num_connects 和总耗时记录，再与分两次启动 curl 的结果对照。如果首次成功传输时新建了连接，第二次请求成功却显示新建数为零，就要考虑连接复用节省的时间。比较两个机场节点的线路时，尽量让两边都从新连接开始。">
 <meta name="keywords" content="机场线路测试,curl连接复用,num_connects,网络性能">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-connection-reuse-check/">
@@ -104,6 +104,10 @@
 
 
 
+
+
+
+
 <details id="yy-contents" hidden data-pagefind-ignore><summary>本文目录</summary><nav aria-label="文章章节"></nav></details>
 
 <div class="prose">
@@ -143,7 +147,7 @@
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/low-frequency-airport-subscription-first-connection-guide/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/curl-resolve-target-ip-check/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail" data-nosnippet><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>

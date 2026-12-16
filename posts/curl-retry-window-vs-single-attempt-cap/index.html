@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN" data-theme="yaoyao-network">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器 · 遥遥领先性价比机场</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>curl 设置了重试上限，为什么仍超过十秒？先分清两只计时器 · 遥遥领先</title>
 <meta name="description" content="结合 curl 官方文档和秒表示例，区分 --retry-max-time、--retry-delay 与 --max-time，避免把重试用时算进线路延迟。">
 <meta name="keywords" content="curl 重试时间,--retry-max-time,--max-time,命令行超时,机场测试">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.yaoyaolingxian.blog/posts/curl-retry-window-vs-single-attempt-cap/">
@@ -104,6 +104,10 @@
 
 
 
+
+
+
+
 <details id="yy-contents" hidden data-pagefind-ignore><summary>本文目录</summary><nav aria-label="文章章节"></nav></details>
 
 <div class="prose">
@@ -170,7 +174,7 @@ curl.exe -q -sS --max-time 6 --retry 2 --retry-delay 8 --retry-max-time 10 -o NU
 <nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><a href="https://www.yaoyaolingxian.blog/posts/chrome-sanitized-har-url-payload-review/">← 上一篇</a><a href="https://www.yaoyaolingxian.blog/posts/git-http-low-speed-time-window-check/">下一篇 →</a></nav>
 <section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
 </article>
-</div><div class="article-rail network-rail"><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
+</div><div class="article-rail network-rail" data-nosnippet><span class="yy-sponsor">推广链接</span><aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://goflybit.com/#/register?code=gPinVG8C" target="_blank" rel="sponsored noopener noreferrer" aria-label="FlyBit · 内容页侧边邀请入口（在新标签页打开）" data-ad-link>
 <img class="ad-image" src="https://www.yaoyaolingxian.blog/assets/media/f3afc616-2e32-45b9-be60-52eed96cf95f.png" alt="FlyBit · 内容页侧边邀请入口" loading="lazy" decoding="async">
 <div class="ad-copy"><h3>FlyBit</h3>
 <p>先看当前试用与套餐，再决定是否适合自己。</p>
